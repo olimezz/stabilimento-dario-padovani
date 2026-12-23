@@ -1,0 +1,76 @@
+// Prisma Schema — Stabilimento Balneare Dario Padovani
+// Ready for PostgreSQL / Supabase deployment
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RowZone {
+  VIP
+  STANDARD
+  RELAX
+}
+
+enum PaymentStatus {
+  PAID
+  PENDING
+  CANCELLED
+}
+
+enum BookingKind {
+  STANDARD
+  SPLIT_STAY
+  MAINTENANCE
+}
+
+model Umbrella {
+  id            String    @id // e.g. "umb-01"
+  number        Int       @unique // 1..60
+  code          String    @unique // e.g. "A01".."E12"
+  row           Int       // 1..5
+  column        Int       // 1..12 (walkway between 6 and 7)
+  zone          RowZone
+  zoneLabel     String
+  baseRateCents Int       // e.g. 3500, 2500, 2000
+  includedItems String[]  // e.g. ["1 Ombrellone King", "2 Lettini prendisole"]
+  isBlocked     Boolean   @default(false)
+  blockReason   String?
+  bookings      Booking[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([row, column])
+}
+
+model Booking {
+  id               String        @id @default(cuid())
+  groupCode        String        // Shared across segments of a Split-Stay booking
+  umbrellaId       String
+  umbrella         Umbrella      @relation(fields: [umbrellaId], references: [id], onDelete: Cascade)
+  customerName     String
+  customerEmail    String
+  customerPhone    String
+  guests           Int           @default(2)
+  startDate        String        // ISO YYYY-MM-DD (inclusive first beach day)
+  endDate          String        // ISO YYYY-MM-DD (inclusive last beach day)
+  totalCents       Int
+  paymentStatus    PaymentStatus @default(PENDING)
+  kind             BookingKind   @default(STANDARD)
+  segmentIndex     Int           @default(1)
+  segmentTotal     Int           @default(1)
+  extrasJson       Json          // Selected extras & quantities
+  notes            String?
+  privacyAccepted  Boolean       @default(true)
+  privacyTimestamp DateTime      @default(now())
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([umbrellaId, startDate, endDate])
+  @@index([groupCode])
+  @@index([startDate, endDate])
+}

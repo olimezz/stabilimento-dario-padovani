@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F5;
+    color: #0F3D5E;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: #FAF8F5;
+    color: #1E293B;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Custom subtle coastal scrollbar for horizontal map panning on mobile */
+.coastal-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.coastal-scroll::-webkit-scrollbar-track {
+  background: #F3EFE8;
+  border-radius: 9999px;
+}
+
+.coastal-scroll::-webkit-scrollbar-thumb {
+  background: #C9BFA9;
+  border-radius: 9999px;
+}
+
+.coastal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #0F3D5E;
+}
