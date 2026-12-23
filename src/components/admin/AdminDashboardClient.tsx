@@ -89,8 +89,8 @@ export function AdminDashboardClient({
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-serif text-lg sm:text-xl font-semibold text-adriatic">
-                  Dario Padovani • Direzione
+                <h1 className="font-cursive text-2xl sm:text-3xl font-bold text-adriatic-light leading-none">
+                  New Dario Padovani • Direzione
                 </h1>
                 <span className="rounded-full bg-adriatic-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-adriatic">
                   Admin Live
@@ -205,7 +205,7 @@ export function AdminDashboardClient({
           {/* Date & View Controls */}
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between border-b border-sand-border pb-4">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-terracotta">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-adriatic-light">
                 Controllo Postazioni in Tempo Reale
               </span>
               <h2 className="font-serif text-xl sm:text-2xl text-adriatic">

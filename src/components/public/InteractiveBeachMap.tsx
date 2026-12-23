@@ -431,7 +431,7 @@ export function InteractiveBeachMap({
                           </span>
                         )}
                       </div>
-                      <span className="rounded-full bg-white/85 px-2.5 py-0.5 text-xs font-bold text-terracotta border border-[#DFC49C]">
+                      <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-bold text-adriatic border border-[#DFC49C]">
                         Base {meta.rateLabel}
                       </span>
                     </div>
@@ -671,7 +671,7 @@ export function InteractiveBeachMap({
                         onSelectSingleUmbrella(inspectedItem.umbrella.id);
                         setInspectedItem(null);
                       }}
-                      className="min-h-[48px] flex-[2] inline-flex items-center justify-center gap-2 rounded-xl bg-terracotta px-5 text-sm font-semibold text-white hover:bg-terracotta-hover transition-colors"
+                      className="min-h-[48px] flex-[2] inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-5 text-sm font-bold text-adriatic hover:bg-terracotta-hover transition-colors"
                     >
                       <Check className="h-4 w-4" />
                       {selectedUmbrellaId === inspectedItem.umbrella.id

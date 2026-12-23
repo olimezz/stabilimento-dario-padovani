@@ -298,7 +298,7 @@ export function CookieConsentProvider({
             >
               <div className="flex items-start justify-between gap-4 border-b border-sand-border pb-4">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-terracotta">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-adriatic-light">
                     Centro Preferenze GDPR
                   </span>
                   <h2

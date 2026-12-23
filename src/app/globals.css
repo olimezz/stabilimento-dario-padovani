@@ -5,8 +5,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FAF8F5;
-    color: #0F3D5E;
+    background-color: #F8FBFF;
+    color: #333333;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -17,30 +17,30 @@
   }
 
   body {
-    background-color: #FAF8F5;
-    color: #1E293B;
+    background-color: #F8FBFF;
+    color: #333333;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
-/* Custom subtle coastal scrollbar for horizontal map panning on mobile */
+/* Custom coastal scrollbar for horizontal map panning on mobile */
 .coastal-scroll::-webkit-scrollbar {
   height: 8px;
   width: 8px;
 }
 
 .coastal-scroll::-webkit-scrollbar-track {
-  background: #F3EFE8;
+  background: #EDF5FD;
   border-radius: 9999px;
 }
 
 .coastal-scroll::-webkit-scrollbar-thumb {
-  background: #C9BFA9;
+  background: #9CC2E4;
   border-radius: 9999px;
 }
 
 .coastal-scroll::-webkit-scrollbar-thumb:hover {
-  background: #0F3D5E;
+  background: #0A4F96;
 }
 
 /* Realistic sunlit Adriatic beach sand surface with subtle grain and dune contours */
@@ -94,15 +94,14 @@
     0 2px 8px rgba(105, 72, 36, 0.18);
 }
 
-/* Sea-to-shore gradient at the top of the beach map */
+/* Adriatic Sea-to-shore gradient matched to newdariopadovani.com blues */
 .beach-sea-water {
   background: linear-gradient(
     180deg,
-    #0b3d60 0%,
-    #0f5a87 38%,
-    #1b87b3 72%,
-    #58bdd6 92%,
-    #a8e2eb 100%
+    #0a4f96 0%,
+    #0077b6 48%,
+    #1c9bd0 80%,
+    #66cbe3 94%,
+    #b6e8f2 100%
   );
 }
-

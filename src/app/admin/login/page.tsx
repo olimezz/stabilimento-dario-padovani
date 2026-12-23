@@ -75,11 +75,11 @@ export default function AdminLoginPage() {
               <SunMedium className="h-5 w-5 text-terracotta" />
             </span>
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-terracotta block">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-adriatic-light block">
                 Area Riservata Direzione
               </span>
-              <h1 className="font-serif text-2xl text-adriatic">
-                Gestionale Dario Padovani
+              <h1 className="font-cursive text-3xl font-bold text-adriatic leading-tight">
+                New Dario Padovani
               </h1>
             </div>
           </div>

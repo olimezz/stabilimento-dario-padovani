@@ -21,7 +21,7 @@ export default function CookiePolicyPage() {
         <article className="rounded-3xl border border-sand-border bg-white p-6 sm:p-10 shadow-coastal space-y-6">
           <div className="border-b border-sand-border pb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-terracotta-soft px-3 py-1 text-xs font-semibold text-terracotta mb-3">
+              <div className="inline-flex items-center gap-2 rounded-full bg-adriatic-soft px-3 py-1 text-xs font-semibold text-adriatic mb-3">
                 <Cookie className="h-3.5 w-3.5" />
                 Linee Guida Garante Privacy UE / Italia
               </div>
@@ -61,7 +61,7 @@ export default function CookiePolicyPage() {
               Il sito web dello{" "}
               <strong>Stabilimento Balneare Dario Padovani</strong> (Titolare:{" "}
               <code>[RAGIONE_SOCIALE_TITOLARE]</code>,{" "}
-              <code>[INDIRIZZO_STABILIMENTO]</code>) utilizza cookie tecnici e
+              <strong>Viale Aldo Moro 135, 65015 Montesilvano (PE)</strong>) utilizza cookie tecnici e
               storage locale strettamente necessari all&apos;erogazione del
               servizio di prenotazione ombrelloni e, esclusivamente previo
               consenso esplicito dell&apos;utente, eventuali script analitici o di

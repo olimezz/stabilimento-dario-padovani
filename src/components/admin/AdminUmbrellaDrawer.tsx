@@ -201,7 +201,7 @@ export function AdminUmbrellaDrawer({
                 <span className="rounded-full bg-adriatic px-3 py-0.5 text-xs font-bold text-white">
                   Postazione #{umbrella.number}
                 </span>
-                <span className="text-xs font-semibold text-terracotta">
+                <span className="text-xs font-semibold text-adriatic-light">
                   Fila {umbrella.row} • {formatEuro(umbrella.baseRateCents)}/gg
                 </span>
               </div>
@@ -246,7 +246,7 @@ export function AdminUmbrellaDrawer({
               <span className="text-[11px] font-semibold text-slate-500 block">
                 Occupazione 30gg
               </span>
-              <strong className="text-xl font-bold text-terracotta">
+              <strong className="text-xl font-bold text-adriatic-light">
                 {metrics.occupancyRatePercent}%
               </strong>
             </div>
@@ -262,7 +262,7 @@ export function AdminUmbrellaDrawer({
                 setMEnd(addDaysIso(selectedDate, 2));
                 setShowManualForm((v) => !v);
               }}
-              className="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-terracotta px-4 py-2.5 text-xs font-bold text-white hover:bg-terracotta-hover disabled:opacity-45 transition-colors"
+              className="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-4 py-2.5 text-xs font-bold text-adriatic hover:bg-terracotta-hover disabled:opacity-45 transition-colors"
             >
               <CalendarPlus className="h-4 w-4" />
               <span>Aggiungi prenotazione manuale</span>

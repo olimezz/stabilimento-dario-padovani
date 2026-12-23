@@ -39,10 +39,11 @@ export default function PrivacyPolicyPage() {
               Il Titolare del Trattamento dei dati personali è{" "}
               <strong>Stabilimento Balneare Dario Padovani</strong> (Ragione Sociale:{" "}
               <code>[RAGIONE_SOCIALE_TITOLARE]</code>), con sede operativa in{" "}
-              <code>[INDIRIZZO_STABILIMENTO]</code>, P.IVA{" "}
+              <strong>Viale Aldo Moro 135, 65015 Montesilvano (PE)</strong>, P.IVA{" "}
               <code>[PARTITA_IVA]</code>, contattabile all&apos;indirizzo email{" "}
-              <code>[EMAIL_CONTATTO]</code>, PEC <code>[PEC_TITOLARE]</code> e
-              telefono <code>[TELEFONO]</code>.
+              <strong>info@dariopadovani.it</strong>, PEC{" "}
+              <code>[PEC_TITOLARE]</code> e telefono{" "}
+              <strong>+39 375 740 7689</strong>.
             </p>
           </section>
 
@@ -117,7 +118,7 @@ export default function PrivacyPolicyPage() {
             <p>
               In qualsiasi momento puoi esercitare i diritti di accesso,
               rettifica, cancellazione, limitazione, opposizione e portabilità
-              scrivendo a <code>[EMAIL_CONTATTO]</code>, nonché proporre reclamo
+              scrivendo a <strong>info@dariopadovani.it</strong>, nonché proporre reclamo
               all&apos;Autorità Garante per la Protezione dei Dati Personali (
               <code>www.garanteprivacy.it</code>).
             </p>

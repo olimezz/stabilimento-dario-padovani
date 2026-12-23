@@ -9,22 +9,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Exact palette from newdariopadovani.com
         sand: {
-          DEFAULT: "#FAF8F5",
-          warm: "#F3EFE8",
-          border: "#E8E2D9",
-          muted: "#DDD5C7",
+          DEFAULT: "#F8FBFF", // --color-bg-light
+          warm: "#EDF5FD",
+          border: "#D8E7F5",
+          muted: "#BBD5EC",
         },
         adriatic: {
-          DEFAULT: "#0F3D5E",
-          light: "#195682",
-          dark: "#09263B",
-          soft: "#E7EFF6",
+          DEFAULT: "#0A4F96", // --color-primary (Blu principale)
+          light: "#0077B6", // --color-secondary (Blu chiaro)
+          dark: "#0D47A1", // Footer wave & institutional blue
+          soft: "#EBF5FF",
         },
         terracotta: {
-          DEFAULT: "#D97736",
-          hover: "#C06427",
-          soft: "#FDF1E8",
+          DEFAULT: "#FCA311", // --color-accent (Giallo/Arancio solare)
+          hover: "#FFB700", // Exact .btn-primary:hover
+          soft: "#FFF6E5",
         },
         umbrella: {
           free: "#16A34A",
@@ -35,15 +36,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: [
-          '"Playfair Display"',
-          '"Fraunces"',
-          "Iowan Old Style",
-          "Georgia",
-          "serif",
-        ],
+        serif: ['"Outfit"', "system-ui", "sans-serif"],
+        heading: ['"Outfit"', "system-ui", "sans-serif"],
+        cursive: ['"Caveat"', "cursive"],
         sans: [
-          '"Plus Jakarta Sans"',
           '"Inter"',
           "-apple-system",
           "BlinkMacSystemFont",
@@ -52,8 +48,8 @@ const config: Config = {
         ],
       },
       boxShadow: {
-        coastal: "0 10px 30px -12px rgba(15, 61, 94, 0.10)",
-        "coastal-lg": "0 20px 45px -15px rgba(15, 61, 94, 0.16)",
+        coastal: "0 10px 24px -6px rgba(0, 119, 182, 0.10)",
+        "coastal-lg": "0 20px 40px -10px rgba(0, 119, 182, 0.16)",
       },
     },
   },

@@ -434,7 +434,7 @@ export function PublicBookingExperience({
                 ? "#riepilogo-checkout"
                 : "#prenota"
             }
-            className="min-h-[48px] shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-terracotta px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs"
+            className="min-h-[48px] shrink-0 inline-flex items-center gap-1.5 rounded-full bg-terracotta px-4 py-2.5 text-xs sm:text-sm font-bold text-adriatic shadow-xs hover:bg-terracotta-hover transition-colors"
           >
             <span>Procedi alla prenotazione</span>
             <ArrowDown className="h-4 w-4" />

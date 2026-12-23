@@ -228,7 +228,7 @@ export function BookingSummaryPanel({
       {/* Header */}
       <div className="flex items-center justify-between border-b border-sand-border pb-4">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-widest text-terracotta">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-adriatic-light">
             Preventivo in Tempo Reale
           </span>
           <h3 className="font-serif text-xl text-adriatic">
@@ -770,7 +770,7 @@ export function BookingSummaryPanel({
         <button
           type="submit"
           disabled={!hasSelection || submitting}
-          className="min-h-[50px] w-full inline-flex items-center justify-center gap-2 rounded-xl bg-terracotta px-5 py-3 text-sm font-bold text-white shadow-xs hover:bg-terracotta-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="min-h-[50px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-5 py-3 text-sm font-bold text-adriatic shadow-xs hover:bg-terracotta-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {submitting ? (
             <>

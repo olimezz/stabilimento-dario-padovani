@@ -18,7 +18,7 @@ import {
 } from "recharts";
 import { AdminDashboardPayload } from "@/lib/store";
 
-const PIE_COLORS = ["#0F3D5E", "#D97706"];
+const PIE_COLORS = ["#0A4F96", "#FCA311"];
 
 export function AdminAnalyticsCharts({
   analytics,
@@ -29,7 +29,7 @@ export function AdminAnalyticsCharts({
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* 1. Andamento Ricavi Periodo (30gg in bucket da 5gg) */}
       <div className="lg:col-span-5 rounded-3xl border border-sand-border bg-white p-5 sm:p-6 shadow-coastal">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-terracotta">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-adriatic-light">
           Revenue Analytics
         </span>
         <h3 className="font-serif text-lg sm:text-xl text-adriatic">
@@ -47,11 +47,11 @@ export function AdminAnalyticsCharts({
             >
               <defs>
                 <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#0F3D5E" stopOpacity={0.28} />
-                  <stop offset="95%" stopColor="#0F3D5E" stopOpacity={0.02} />
+                  <stop offset="5%" stopColor="#0A4F96" stopOpacity={0.28} />
+                  <stop offset="95%" stopColor="#0A4F96" stopOpacity={0.02} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E8E2D9" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#D8E7F5" />
               <XAxis
                 dataKey="label"
                 tick={{ fontSize: 10, fill: "#475569" }}
@@ -75,7 +75,7 @@ export function AdminAnalyticsCharts({
               <Area
                 type="monotone"
                 dataKey="revenueEur"
-                stroke="#0F3D5E"
+                stroke="#0A4F96"
                 strokeWidth={2.5}
                 fill="url(#revGrad)"
               />
@@ -86,7 +86,7 @@ export function AdminAnalyticsCharts({
 
       {/* 2. Occupazione % per Fila */}
       <div className="lg:col-span-4 rounded-3xl border border-sand-border bg-white p-5 sm:p-6 shadow-coastal">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-terracotta">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-adriatic-light">
           Performance Zone Spiaggia
         </span>
         <h3 className="font-serif text-lg sm:text-xl text-adriatic">
@@ -102,7 +102,7 @@ export function AdminAnalyticsCharts({
               data={analytics.occupancyByRow}
               margin={{ top: 10, right: 8, left: -16, bottom: 8 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#E8E2D9" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#D8E7F5" />
               <XAxis dataKey="rowLabel" tick={{ fontSize: 11, fill: "#475569" }} />
               <YAxis
                 domain={[0, 100]}
@@ -113,13 +113,13 @@ export function AdminAnalyticsCharts({
                 formatter={(value: number) => [`${value}%`, "Occupazione"]}
                 contentStyle={{
                   borderRadius: "12px",
-                  borderColor: "#E8E2D9",
+                  borderColor: "#D8E7F5",
                   fontSize: "12px",
                 }}
               />
               <Bar
                 dataKey="occupancyPercent"
-                fill="#D97736"
+                fill="#0077B6"
                 radius={[8, 8, 0, 0]}
               />
             </BarChart>
