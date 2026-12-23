@@ -42,3 +42,67 @@
 .coastal-scroll::-webkit-scrollbar-thumb:hover {
   background: #0F3D5E;
 }
+
+/* Realistic sunlit Adriatic beach sand surface with subtle grain and dune contours */
+.beach-sand-surface {
+  background-color: #f2e1c2;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 252, 244, 0.55) 0%, transparent 42%),
+    radial-gradient(circle at 84% 38%, rgba(255, 248, 232, 0.45) 0%, transparent 48%),
+    radial-gradient(circle at 30% 78%, rgba(217, 179, 128, 0.28) 0%, transparent 50%),
+    repeating-linear-gradient(
+      -8deg,
+      rgba(196, 158, 108, 0.06) 0px,
+      rgba(196, 158, 108, 0.06) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    linear-gradient(
+      180deg,
+      #dec399 0%,
+      #ecd7b5 9%,
+      #f4e4c7 26%,
+      #f2dfb9 65%,
+      #e9d1a7 100%
+    );
+}
+
+/* Fine organic sand speckle overlay */
+.beach-sand-grain {
+  background-image:
+    radial-gradient(rgba(148, 108, 60, 0.16) 0.8px, transparent 0.8px),
+    radial-gradient(rgba(255, 250, 240, 0.45) 0.7px, transparent 0.7px);
+  background-size: 14px 14px, 19px 19px;
+  background-position: 0 0, 7px 9px;
+}
+
+/* Central wooden boardwalk planks running down the beach */
+.beach-boardwalk {
+  background-color: #c8a278;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(112, 74, 38, 0.28) 0px,
+      rgba(112, 74, 38, 0.28) 2px,
+      rgba(229, 200, 163, 0.32) 2px,
+      rgba(229, 200, 163, 0.32) 11px
+    ),
+    linear-gradient(90deg, #b88f64 0%, #d4b289 50%, #b88f64 100%);
+  box-shadow:
+    inset 2px 0 0 rgba(92, 58, 28, 0.35),
+    inset -2px 0 0 rgba(92, 58, 28, 0.35),
+    0 2px 8px rgba(105, 72, 36, 0.18);
+}
+
+/* Sea-to-shore gradient at the top of the beach map */
+.beach-sea-water {
+  background: linear-gradient(
+    180deg,
+    #0b3d60 0%,
+    #0f5a87 38%,
+    #1b87b3 72%,
+    #58bdd6 92%,
+    #a8e2eb 100%
+  );
+}
+

@@ -17,6 +17,7 @@ import {
   SunMedium,
   TrendingUp,
   Umbrella as UmbrellaIcon,
+  Waves,
   Wrench,
 } from "lucide-react";
 import { AdminDashboardPayload, AdminUmbrellaSnapshot } from "@/lib/store";
@@ -28,6 +29,7 @@ import {
 import { formatEuro } from "@/lib/pricing";
 import { AdminAnalyticsCharts } from "@/components/admin/AdminAnalyticsCharts";
 import { AdminUmbrellaDrawer } from "@/components/admin/AdminUmbrellaDrawer";
+import { BeachUmbrellaIcon } from "@/components/shared/BeachUmbrellaIcon";
 
 export function AdminDashboardClient({
   initialPayload,
@@ -292,22 +294,38 @@ export function AdminDashboardClient({
             </div>
           </div>
 
-          {/* Status Legend */}
-          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
+          {/* Status Legend with Umbrella-Shaped Icons */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-600">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-umbrella-free" />
+              <BeachUmbrellaIcon
+                status="FREE"
+                showLoungers={false}
+                className="w-6 h-5 shrink-0"
+              />
               Libero
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-umbrella-occupied" />
+              <BeachUmbrellaIcon
+                status="OCCUPIED"
+                showLoungers={false}
+                className="w-6 h-5 shrink-0"
+              />
               Occupato Standard
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-umbrella-smart" />
+              <BeachUmbrellaIcon
+                status="SPLIT_STAY"
+                showLoungers={false}
+                className="w-6 h-5 shrink-0"
+              />
               Occupato Split-Stay
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-slate-500" />
+              <BeachUmbrellaIcon
+                status="MAINTENANCE"
+                showLoungers={false}
+                className="w-6 h-5 shrink-0"
+              />
               Bloccato Manutenzione
             </span>
             <span className="inline-flex items-center gap-1 text-slate-500 ml-auto">
@@ -318,129 +336,183 @@ export function AdminDashboardClient({
             </span>
           </div>
 
-          {/* 5 Rows x 12 Umbrellas Grid */}
-          <div className="overflow-x-auto coastal-scroll rounded-2xl border border-sand-border bg-sand p-3 sm:p-5">
-            <div className="min-w-[760px] space-y-3.5">
-              {[1, 2, 3, 4, 5].map((rowNum) => {
-                const rowSnapshots = data.umbrellas
-                  .filter((s) => s.umbrella.row === rowNum)
-                  .sort((a, b) => a.umbrella.column - b.umbrella.column);
-                const left = rowSnapshots.filter((s) => s.umbrella.column <= 6);
-                const right = rowSnapshots.filter((s) => s.umbrella.column >= 7);
+          {/* 5 Rows x 12 Umbrellas Beach Scene Grid */}
+          <div className="overflow-x-auto coastal-scroll rounded-3xl border border-[#DFC9A6] shadow-inner">
+            <div className="min-w-[780px]">
+              {/* Sea Shoreline Header */}
+              <div className="relative beach-sea-water pt-3.5 pb-7 px-5 text-white">
+                <div className="relative z-10 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Waves className="h-4 w-4 text-sky-100" />
+                    <span className="font-serif text-sm font-semibold tracking-wide">
+                      Mare Adriatico — Battigia
+                    </span>
+                  </div>
+                  <span className="text-[10px] uppercase tracking-widest text-sky-100/90 font-semibold">
+                    Vista Gestionale Fronte Mare
+                  </span>
+                </div>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 1200 44"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-x-0 -bottom-px h-6 w-full"
+                >
+                  <path
+                    d="M0,14 C120,34 240,2 360,18 C480,34 600,6 720,20 C840,34 960,8 1080,20 C1140,26 1175,18 1200,12 L1200,44 L0,44 Z"
+                    fill="#FFFFFF"
+                    fillOpacity="0.65"
+                  />
+                  <path
+                    d="M0,24 C130,40 260,10 390,26 C520,40 650,14 780,28 C910,40 1050,16 1200,24 L1200,44 L0,44 Z"
+                    fill="#DEC399"
+                  />
+                </svg>
+              </div>
 
-                const renderTile = (snap: AdminUmbrellaSnapshot) => {
-                  const st = snap.statusOnDate;
-                  let tileCls =
-                    "bg-emerald-50 border-umbrella-free/40 text-adriatic hover:border-umbrella-free";
-                  let dotCls = "bg-umbrella-free";
+              {/* Golden Beach Sand Container */}
+              <div className="relative beach-sand-surface px-4 sm:px-5 pt-4 pb-5">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 beach-sand-grain opacity-75"
+                />
+                {/* Continuous Central Wooden Boardwalk */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 bottom-4 left-1/2 -translate-x-1/2 w-[48px] beach-boardwalk opacity-95 rounded-b-lg"
+                />
 
-                  if (st === "MAINTENANCE") {
-                    tileCls =
-                      "bg-slate-200/80 border-slate-400 text-slate-700";
-                    dotCls = "bg-slate-500";
-                  } else if (st === "SPLIT_STAY") {
-                    tileCls =
-                      "bg-amber-50 border-umbrella-smart text-amber-950";
-                    dotCls = "bg-umbrella-smart";
-                  } else if (st === "OCCUPIED") {
-                    tileCls =
-                      "bg-red-50 border-umbrella-occupied/50 text-red-950";
-                    dotCls = "bg-umbrella-occupied";
-                  }
+                <div className="relative z-10 space-y-3.5">
+                  {[1, 2, 3, 4, 5].map((rowNum) => {
+                    const rowSnapshots = data.umbrellas
+                      .filter((s) => s.umbrella.row === rowNum)
+                      .sort((a, b) => a.umbrella.column - b.umbrella.column);
+                    const left = rowSnapshots.filter(
+                      (s) => s.umbrella.column <= 6
+                    );
+                    const right = rowSnapshots.filter(
+                      (s) => s.umbrella.column >= 7
+                    );
 
-                  const guestLastName = snap.activeBookingOnDate
-                    ? snap.activeBookingOnDate.customerName
-                        .split(" ")
-                        .slice(-1)[0]
-                    : "Libero";
+                    const renderTile = (snap: AdminUmbrellaSnapshot) => {
+                      const st = snap.statusOnDate;
+                      let badgeCls =
+                        "bg-white/95 border-emerald-600/40 text-emerald-900";
+                      if (st === "MAINTENANCE") {
+                        badgeCls =
+                          "bg-slate-200/95 border-slate-400 text-slate-700";
+                      } else if (st === "SPLIT_STAY") {
+                        badgeCls =
+                          "bg-umbrella-smart border-amber-900 text-white";
+                      } else if (st === "OCCUPIED") {
+                        badgeCls =
+                          "bg-white/95 border-red-600/40 text-red-900";
+                      }
 
-                  return (
-                    <button
-                      key={snap.umbrella.id}
-                      type="button"
-                      onClick={() => setActiveUmbrellaId(snap.umbrella.id)}
-                      className={`min-h-[58px] rounded-xl border p-1.5 text-left transition-transform hover:scale-[1.03] active:scale-95 flex flex-col justify-between ${tileCls}`}
-                    >
-                      <div className="flex items-center justify-between w-full">
-                        <span className="text-xs font-bold">
-                          {snap.umbrella.code}
-                        </span>
-                        {st === "MAINTENANCE" ? (
-                          <Wrench className="h-3 w-3 text-slate-600" />
-                        ) : (
-                          <span
-                            className={`h-2.5 w-2.5 rounded-full ${dotCls}`}
+                      const guestLastName = snap.activeBookingOnDate
+                        ? snap.activeBookingOnDate.customerName
+                            .split(" ")
+                            .slice(-1)[0]
+                        : "Libero";
+
+                      return (
+                        <button
+                          key={snap.umbrella.id}
+                          type="button"
+                          onClick={() => setActiveUmbrellaId(snap.umbrella.id)}
+                          aria-label={`Gestisci ombrellone ${snap.umbrella.code}, stato ${st}`}
+                          className="group relative min-h-[76px] rounded-2xl px-1 py-1 text-center transition-transform hover:-translate-y-0.5 active:scale-95 flex flex-col items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-adriatic"
+                        >
+                          {st === "MAINTENANCE" && (
+                            <span className="absolute top-0.5 right-0.5 z-20 flex h-4 w-4 items-center justify-center rounded-full bg-slate-700 text-white shadow">
+                              <Wrench className="h-2.5 w-2.5" />
+                            </span>
+                          )}
+
+                          <BeachUmbrellaIcon
+                            status={st}
+                            className="w-11 h-10 drop-shadow-[0_2px_2px_rgba(92,62,28,0.22)] transition-transform group-hover:scale-105"
                           />
-                        )}
-                      </div>
 
-                      {viewMode === "day" ? (
-                        <span className="text-[10px] font-medium truncate w-full block">
-                          {st === "MAINTENANCE" ? "Bloccato" : guestLastName}
-                        </span>
-                      ) : (
-                        <div className="w-full space-y-0.5">
-                          <span className="text-[10px] font-bold block">
-                            {snap.weekOccupancyDays}/7 gg
+                          <span
+                            className={`-mt-1 rounded-full border px-1.5 py-0.5 text-[10px] font-bold leading-none ${badgeCls}`}
+                          >
+                            {snap.umbrella.code}
                           </span>
-                          <div className="h-1.5 w-full rounded-full bg-black/10 overflow-hidden">
-                            <div
-                              style={{
-                                width: `${Math.round(
-                                  (snap.weekOccupancyDays / 7) * 100
-                                )}%`,
-                              }}
-                              className="h-full bg-adriatic"
-                            />
+
+                          {viewMode === "day" ? (
+                            <span className="mt-0.5 max-w-full truncate rounded-md bg-white/80 px-1.5 py-0.5 text-[9px] font-semibold text-adriatic">
+                              {st === "MAINTENANCE" ? "Bloccato" : guestLastName}
+                            </span>
+                          ) : (
+                            <div className="mt-0.5 w-full rounded-md bg-white/85 px-1.5 py-0.5 space-y-0.5">
+                              <span className="text-[9px] font-bold text-adriatic block leading-none">
+                                {snap.weekOccupancyDays}/7 gg
+                              </span>
+                              <div className="h-1 w-full rounded-full bg-black/10 overflow-hidden">
+                                <div
+                                  style={{
+                                    width: `${Math.round(
+                                      (snap.weekOccupancyDays / 7) * 100
+                                    )}%`,
+                                  }}
+                                  className="h-full bg-adriatic"
+                                />
+                              </div>
+                            </div>
+                          )}
+                        </button>
+                      );
+                    };
+
+                    return (
+                      <div
+                        key={rowNum}
+                        className="rounded-2xl border border-[#D4B483]/55 bg-[#FFFBF2]/30 backdrop-blur-[1px] p-2.5"
+                      >
+                        <div className="flex items-center justify-between text-xs font-bold text-adriatic mb-1.5">
+                          <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/85 px-2.5 py-0.5 border border-[#DFC49C]">
+                            <UmbrellaIcon className="h-3.5 w-3.5 text-terracotta" />
+                            Fila {rowNum}{" "}
+                            {rowNum === 1
+                              ? "(VIP Mare)"
+                              : rowNum <= 3
+                              ? "(Standard)"
+                              : "(Relax)"}
+                          </span>
+                          <span className="rounded-full bg-white/85 px-2.5 py-0.5 text-[11px] text-slate-700 border border-[#DFC49C]">
+                            Occupati oggi:{" "}
+                            {
+                              rowSnapshots.filter(
+                                (s) =>
+                                  s.statusOnDate === "OCCUPIED" ||
+                                  s.statusOnDate === "SPLIT_STAY"
+                              ).length
+                            }
+                            /12
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-[1fr_52px_1fr] gap-2 items-center">
+                          <div className="grid grid-cols-6 gap-1">
+                            {left.map(renderTile)}
+                          </div>
+                          <div className="h-full min-h-[60px] flex items-center justify-center text-center px-1">
+                            {rowNum === 3 && (
+                              <span className="rounded-md bg-[#6B4423]/80 px-1 py-0.5 text-[8px] font-bold uppercase tracking-wider text-amber-50">
+                                Pass.
+                              </span>
+                            )}
+                          </div>
+                          <div className="grid grid-cols-6 gap-1">
+                            {right.map(renderTile)}
                           </div>
                         </div>
-                      )}
-                    </button>
-                  );
-                };
-
-                return (
-                  <div
-                    key={rowNum}
-                    className="rounded-2xl border border-sand-border bg-white p-3"
-                  >
-                    <div className="flex items-center justify-between text-xs font-bold text-adriatic mb-2">
-                      <span className="inline-flex items-center gap-1.5">
-                        <UmbrellaIcon className="h-3.5 w-3.5 text-terracotta" />
-                        Fila {rowNum}{" "}
-                        {rowNum === 1
-                          ? "(VIP Mare)"
-                          : rowNum <= 3
-                          ? "(Standard)"
-                          : "(Relax)"}
-                      </span>
-                      <span className="text-[11px] text-slate-500">
-                        Occupati oggi:{" "}
-                        {
-                          rowSnapshots.filter(
-                            (s) =>
-                              s.statusOnDate === "OCCUPIED" ||
-                              s.statusOnDate === "SPLIT_STAY"
-                          ).length
-                        }
-                        /12
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-[1fr_46px_1fr] gap-2 items-center">
-                      <div className="grid grid-cols-6 gap-1.5">
-                        {left.map(renderTile)}
                       </div>
-                      <div className="h-full min-h-[54px] rounded-xl bg-[#EFE6D8] border border-dashed border-amber-900/25 flex items-center justify-center text-[9px] font-bold uppercase text-amber-950/70 text-center px-1">
-                        Pass.
-                      </div>
-                      <div className="grid grid-cols-6 gap-1.5">
-                        {right.map(renderTile)}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </section>

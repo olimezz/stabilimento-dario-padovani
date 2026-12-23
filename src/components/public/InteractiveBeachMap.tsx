@@ -23,6 +23,7 @@ import {
 } from "@/types/beach";
 import { formatItalianDateShort } from "@/lib/dates";
 import { formatEuro } from "@/lib/pricing";
+import { BeachUmbrellaIcon } from "@/components/shared/BeachUmbrellaIcon";
 
 interface InteractiveBeachMapProps {
   availability: UmbrellaAvailabilityItem[];
@@ -114,18 +115,18 @@ export function InteractiveBeachMap({
     rowFilter === null ? true : r === rowFilter
   );
 
-  const getButtonStyle = (status: UmbrellaMapStatus): string => {
+  const getCodeBadgeStyle = (status: UmbrellaMapStatus): string => {
     switch (status) {
       case "FREE":
-        return "bg-umbrella-free text-white border-emerald-700/30 hover:brightness-105 shadow-2xs";
+        return "bg-white/95 text-emerald-900 border-emerald-600/40";
       case "OCCUPIED":
-        return "bg-umbrella-occupied/90 text-white border-red-800/30 opacity-85 hover:opacity-100";
+        return "bg-white/90 text-red-900 border-red-600/35";
       case "SELECTED":
-        return "bg-umbrella-selected text-white border-blue-900 ring-4 ring-umbrella-selected/30 scale-105 shadow-md";
+        return "bg-umbrella-selected text-white border-blue-900 shadow-xs";
       case "SMART_PROPOSAL":
-        return "bg-umbrella-smart text-white border-amber-900 ring-4 ring-umbrella-smart/35 scale-105 shadow-md";
+        return "bg-umbrella-smart text-white border-amber-900 shadow-xs";
       case "MAINTENANCE":
-        return "bg-slate-400 text-white border-slate-500 opacity-70";
+        return "bg-slate-200/95 text-slate-700 border-slate-400";
     }
   };
 
@@ -138,23 +139,42 @@ export function InteractiveBeachMap({
       status !== "SELECTED" &&
       status !== "SMART_PROPOSAL";
 
+    const isHighlighted =
+      status === "SELECTED" || status === "SMART_PROPOSAL";
+
     return (
       <button
         key={item.umbrella.id}
         type="button"
         onClick={() => setInspectedItem(item)}
         aria-label={`Ombrellone ${item.umbrella.code} postazione ${item.umbrella.number}, Fila ${item.umbrella.row}, stato ${status}`}
-        className={`relative min-h-[48px] min-w-[48px] rounded-xl border px-1.5 py-1 flex flex-col items-center justify-center transition-transform active:scale-95 ${getButtonStyle(
-          status
-        )} ${isDimmedByFilter ? "opacity-20 pointer-events-none" : ""}`}
+        className={`group relative min-h-[60px] min-w-[48px] rounded-2xl px-0.5 py-1 flex flex-col items-center justify-center transition-transform hover:-translate-y-0.5 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-adriatic ${
+          isHighlighted ? "scale-105 z-10" : ""
+        } ${status === "OCCUPIED" ? "opacity-90 hover:opacity-100" : ""} ${
+          status === "MAINTENANCE" ? "opacity-75" : ""
+        } ${isDimmedByFilter ? "opacity-20 pointer-events-none" : ""}`}
       >
         {splitInfo && (
-          <span className="absolute -top-2 -right-1.5 flex h-5 px-1.5 items-center justify-center rounded-full bg-adriatic text-[10px] font-bold text-white shadow">
+          <span className="absolute -top-1.5 right-0 z-20 flex h-5 min-w-[20px] px-1 items-center justify-center rounded-full bg-adriatic text-[10px] font-bold text-white shadow ring-2 ring-white">
             {splitInfo.order}°
           </span>
         )}
-        <UmbrellaIcon className="h-3.5 w-3.5 opacity-95" />
-        <span className="text-[11px] font-bold leading-tight tracking-tight mt-0.5">
+        {status === "MAINTENANCE" && (
+          <span className="absolute top-0 right-0 z-20 flex h-4 w-4 items-center justify-center rounded-full bg-slate-700 text-white shadow">
+            <Wrench className="h-2.5 w-2.5" />
+          </span>
+        )}
+
+        <BeachUmbrellaIcon
+          status={status}
+          className="w-11 h-10 sm:w-12 sm:h-11 drop-shadow-[0_2px_2px_rgba(92,62,28,0.22)] transition-transform group-hover:scale-105"
+        />
+
+        <span
+          className={`-mt-1 rounded-full border px-1.5 py-0.5 text-[10px] font-bold leading-none tracking-tight ${getCodeBadgeStyle(
+            status
+          )}`}
+        >
           {item.umbrella.code}
         </span>
       </button>
@@ -163,23 +183,39 @@ export function InteractiveBeachMap({
 
   return (
     <div className="rounded-3xl border border-sand-border bg-white p-4 sm:p-6 shadow-coastal">
-      {/* Map Top Controls & Legend */}
+      {/* Map Top Controls & Umbrella-Shaped Legend */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-sand-border pb-4">
-        <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold">
           <span className="inline-flex items-center gap-1.5 text-slate-700">
-            <span className="h-3.5 w-3.5 rounded-full bg-umbrella-free inline-block" />
+            <BeachUmbrellaIcon
+              status="FREE"
+              showLoungers={false}
+              className="w-6 h-5 shrink-0"
+            />
             Libero
           </span>
           <span className="inline-flex items-center gap-1.5 text-slate-700">
-            <span className="h-3.5 w-3.5 rounded-full bg-umbrella-occupied inline-block" />
+            <BeachUmbrellaIcon
+              status="OCCUPIED"
+              showLoungers={false}
+              className="w-6 h-5 shrink-0"
+            />
             Occupato
           </span>
           <span className="inline-flex items-center gap-1.5 text-slate-700">
-            <span className="h-3.5 w-3.5 rounded-full bg-umbrella-selected inline-block" />
+            <BeachUmbrellaIcon
+              status="SELECTED"
+              showLoungers={false}
+              className="w-6 h-5 shrink-0"
+            />
             Selezionato
           </span>
           <span className="inline-flex items-center gap-1.5 text-slate-700">
-            <span className="h-3.5 w-3.5 rounded-full bg-umbrella-smart inline-block" />
+            <BeachUmbrellaIcon
+              status="SMART_PROPOSAL"
+              showLoungers={false}
+              className="w-6 h-5 shrink-0"
+            />
             Ricerca Smart (Split-Stay)
           </span>
         </div>
@@ -238,32 +274,17 @@ export function InteractiveBeachMap({
         </div>
       )}
 
-      {/* Sea Shoreline Banner */}
-      <div className="mt-4 rounded-2xl bg-gradient-to-r from-adriatic via-adriatic-light to-adriatic p-3.5 text-white shadow-xs">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Waves className="h-5 w-5 text-sky-200" />
-            <span className="font-serif text-sm sm:text-base font-medium tracking-wide">
-              Mare Adriatico — Battigia &amp; Riva
-            </span>
-          </div>
-          <span className="text-[11px] uppercase tracking-widest text-sky-100/90 font-semibold">
-            Fronte Mare Nord-Est
-          </span>
-        </div>
-      </div>
-
       {/* Mobile Scroll Hint when in panoramic mode */}
       {mobileViewMode === "panoramic" && (
-        <p className="mt-2.5 text-[11px] text-slate-500 flex items-center gap-1 md:hidden">
+        <p className="mt-3 text-[11px] text-slate-500 flex items-center gap-1 md:hidden">
           <Info className="h-3.5 w-3.5 text-terracotta shrink-0" />
           Scorri orizzontalmente la spiaggia o passa a &ldquo;Griglia Compatta&rdquo;. Tocca un ombrellone per i dettagli.
         </p>
       )}
 
-      {/* Beach Rows Container */}
+      {/* Full Beach Scene Container: Sea + Shoreline Foam + Golden Sand + Wooden Boardwalk */}
       <div
-        className={`mt-4 rounded-2xl border border-sand-border bg-sand p-3 sm:p-5 ${
+        className={`mt-4 rounded-3xl border border-[#DFC9A6] overflow-hidden shadow-inner ${
           mobileViewMode === "panoramic"
             ? "overflow-x-auto coastal-scroll"
             : ""
@@ -271,122 +292,221 @@ export function InteractiveBeachMap({
       >
         <div
           className={
-            mobileViewMode === "panoramic" ? "min-w-[690px] space-y-4" : "space-y-5"
+            mobileViewMode === "panoramic" ? "min-w-[720px]" : "w-full"
           }
         >
-          {rows.map((rowNum) => {
-            const meta = ROW_METADATA[rowNum];
-            const rowItems = availability
-              .filter((a) => a.umbrella.row === rowNum)
-              .sort((a, b) => a.umbrella.column - b.umbrella.column);
-            const leftWing = rowItems.filter((a) => a.umbrella.column <= 6);
-            const rightWing = rowItems.filter((a) => a.umbrella.column >= 7);
+          {/* Adriatic Sea & Foaming Shoreline Header */}
+          <div className="relative beach-sea-water pt-4 pb-8 px-4 sm:px-6 text-white">
+            {/* Subtle shimmering water wave ripples */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 800 44"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-x-0 top-2 h-8 w-full opacity-25"
+            >
+              <path
+                d="M0 18 Q 50 6 100 18 T 200 18 T 300 18 T 400 18 T 500 18 T 600 18 T 700 18 T 800 18"
+                stroke="#FFFFFF"
+                strokeWidth="2"
+                fill="none"
+              />
+              <path
+                d="M40 32 Q 90 22 140 32 T 240 32 T 340 32 T 440 32 T 540 32 T 640 32 T 740 32"
+                stroke="#E0F2FE"
+                strokeWidth="1.5"
+                fill="none"
+              />
+            </svg>
 
-            // Check if active Split-Stay connects two adjacent umbrellas in this row
-            const hasSameRowSplit =
-              activeSplitProposal &&
-              activeSplitProposal.segments.every(
-                (s) => s.umbrella.row === rowNum
-              );
+            <div className="relative z-10 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Waves className="h-5 w-5 text-sky-100" />
+                <span className="font-serif text-sm sm:text-base font-semibold tracking-wide drop-shadow-2xs">
+                  Mare Adriatico — Battigia &amp; Riva
+                </span>
+              </div>
+              <span className="rounded-full bg-white/15 backdrop-blur-xs px-3 py-0.5 text-[10px] uppercase tracking-widest text-sky-50 font-semibold border border-white/20">
+                Fronte Mare Nord-Est
+              </span>
+            </div>
 
-            return (
+            {/* Organic Wave Foam Transition onto Wet Sand */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1200 48"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-x-0 -bottom-px h-7 w-full"
+            >
+              <path
+                d="M0,16 C120,38 240,2 360,20 C480,38 600,6 720,22 C840,38 960,8 1080,22 C1140,29 1175,20 1200,14 L1200,48 L0,48 Z"
+                fill="#FFFFFF"
+                fillOpacity="0.68"
+              />
+              <path
+                d="M0,26 C130,44 260,12 390,28 C520,44 650,16 780,30 C910,44 1050,18 1200,26 L1200,48 L0,48 Z"
+                fill="#DEC399"
+              />
+            </svg>
+          </div>
+
+          {/* Sunlit Golden Beach Sand Area */}
+          <div className="relative beach-sand-surface px-3 sm:px-5 pt-4 pb-5">
+            {/* Fine organic sand grain texture layer */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 beach-sand-grain opacity-75"
+            />
+
+            {/* Subtle decorative coastal shells on the sand margins */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-[#B9925D]/45"
+              fill="currentColor"
+            >
+              <path d="M12 2L14.4 8.5L21 9.2L16 13.7L17.5 20.5L12 17L6.5 20.5L8 13.7L3 9.2L9.6 8.5L12 2Z" />
+            </svg>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="pointer-events-none absolute bottom-20 right-4 h-4 w-4 text-[#B9925D]/40"
+              fill="currentColor"
+            >
+              <path d="M12 2L14.4 8.5L21 9.2L16 13.7L17.5 20.5L12 17L6.5 20.5L8 13.7L3 9.2L9.6 8.5L12 2Z" />
+            </svg>
+
+            {/* Continuous Central Wooden Boardwalk behind rows in panoramic view */}
+            {mobileViewMode === "panoramic" && (
               <div
-                key={rowNum}
-                className="rounded-2xl border border-sand-border bg-white/85 p-3 sm:p-4"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`rounded-lg px-2.5 py-0.5 text-[11px] font-bold tracking-wide ${
-                        rowNum === 1
-                          ? "bg-adriatic text-white"
-                          : rowNum <= 3
-                          ? "bg-adriatic-soft text-adriatic"
-                          : "bg-sand-warm text-slate-700"
-                      }`}
-                    >
-                      {meta.badge}
-                    </span>
-                    <h4 className="font-serif text-sm sm:text-base font-semibold text-adriatic">
-                      {meta.title}
-                    </h4>
-                    {hasSameRowSplit && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900 border border-umbrella-smart/40">
-                        <Sparkles className="h-3 w-3 text-umbrella-smart" />
-                        Cambio Smart su questa fila
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 bottom-16 left-1/2 -translate-x-1/2 w-[50px] beach-boardwalk opacity-95 rounded-b-lg"
+              />
+            )}
+
+            {/* Rows of Beach Umbrellas on the Sand */}
+            <div
+              className={`relative z-10 ${
+                mobileViewMode === "panoramic" ? "space-y-4" : "space-y-5"
+              }`}
+            >
+              {rows.map((rowNum) => {
+                const meta = ROW_METADATA[rowNum];
+                const rowItems = availability
+                  .filter((a) => a.umbrella.row === rowNum)
+                  .sort((a, b) => a.umbrella.column - b.umbrella.column);
+                const leftWing = rowItems.filter((a) => a.umbrella.column <= 6);
+                const rightWing = rowItems.filter((a) => a.umbrella.column >= 7);
+
+                const hasSameRowSplit =
+                  activeSplitProposal &&
+                  activeSplitProposal.segments.every(
+                    (s) => s.umbrella.row === rowNum
+                  );
+
+                return (
+                  <div
+                    key={rowNum}
+                    className="rounded-2xl border border-[#D4B483]/55 bg-[#FFFBF2]/30 backdrop-blur-[1px] p-2.5 sm:p-3.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`rounded-lg px-2.5 py-0.5 text-[10px] font-bold tracking-wide shadow-2xs ${
+                            rowNum === 1
+                              ? "bg-adriatic text-white"
+                              : rowNum <= 3
+                              ? "bg-white/90 text-adriatic border border-adriatic/20"
+                              : "bg-[#FFF9ED]/90 text-amber-950 border border-[#D4B483]"
+                          }`}
+                        >
+                          {meta.badge}
+                        </span>
+                        <h4 className="font-serif text-sm sm:text-base font-semibold text-adriatic drop-shadow-[0_1px_0_rgba(255,255,255,0.65)]">
+                          {meta.title}
+                        </h4>
+                        {hasSameRowSplit && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100/95 px-2.5 py-0.5 text-[11px] font-bold text-amber-900 border border-umbrella-smart/50 shadow-2xs">
+                            <Sparkles className="h-3 w-3 text-umbrella-smart" />
+                            Cambio Smart su questa fila
+                          </span>
+                        )}
+                      </div>
+                      <span className="rounded-full bg-white/85 px-2.5 py-0.5 text-xs font-bold text-terracotta border border-[#DFC49C]">
+                        Base {meta.rateLabel}
                       </span>
+                    </div>
+
+                    {mobileViewMode === "panoramic" ? (
+                      <div className="grid grid-cols-[1fr_56px_1fr] items-center gap-2">
+                        {/* Lato Levante Cols 1-6 */}
+                        <div className="grid grid-cols-6 gap-1 sm:gap-1.5">
+                          {leftWing.map(renderUmbrellaButton)}
+                        </div>
+
+                        {/* Boardwalk marker label centered on wooden walkway */}
+                        <div
+                          aria-label="Passerella centrale in legno"
+                          className="flex h-full min-h-[56px] flex-col items-center justify-center text-center"
+                        >
+                          {rowNum === 3 && (
+                            <span className="rounded-md bg-[#6B4423]/80 px-1 py-0.5 text-[8px] font-bold uppercase tracking-widest text-amber-50 shadow-2xs">
+                              Passe-
+                              <br />
+                              rella
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Lato Ponente Cols 7-12 */}
+                        <div className="grid grid-cols-6 gap-1 sm:gap-1.5">
+                          {rightWing.map(renderUmbrellaButton)}
+                        </div>
+                      </div>
+                    ) : (
+                      /* Compact Mobile Grid per Row (Zero horizontal scroll on 375px) */
+                      <div className="space-y-2.5">
+                        <div>
+                          <span className="text-[11px] font-bold text-amber-950/75 block mb-1">
+                            Lato Levante (01–06)
+                          </span>
+                          <div className="grid grid-cols-6 gap-1">
+                            {leftWing.map(renderUmbrellaButton)}
+                          </div>
+                        </div>
+                        <div className="beach-boardwalk rounded-lg py-1.5 text-center text-[10px] font-bold uppercase tracking-widest text-amber-950">
+                          Passerella Centrale in Legno
+                        </div>
+                        <div>
+                          <span className="text-[11px] font-bold text-amber-950/75 block mb-1">
+                            Lato Ponente (07–12)
+                          </span>
+                          <div className="grid grid-cols-6 gap-1">
+                            {rightWing.map(renderUmbrellaButton)}
+                          </div>
+                        </div>
+                      </div>
                     )}
                   </div>
-                  <span className="text-xs font-bold text-terracotta">
-                    Base {meta.rateLabel}
-                  </span>
+                );
+              })}
+
+              {/* Wooden Boardwalk & Beach Club Services Terrace at Bottom */}
+              <div className="pt-2">
+                <div className="rounded-2xl border border-[#B89365]/60 bg-[#FAF3E6]/92 backdrop-blur-xs p-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2 shadow-xs">
+                  <div className="rounded-xl border border-sand-border bg-white/95 px-3 py-2 flex items-center gap-2 text-xs font-semibold text-adriatic">
+                    <Coffee className="h-4 w-4 text-terracotta shrink-0" />
+                    <span>Sunset Bar &amp; Ristorante di Pesce</span>
+                  </div>
+                  <div className="rounded-xl border border-sand-border bg-white/95 px-3 py-2 flex items-center gap-2 text-xs font-semibold text-adriatic">
+                    <ShowerHead className="h-4 w-4 text-adriatic shrink-0" />
+                    <span>Docce Calde Solari &amp; Cabine</span>
+                  </div>
+                  <div className="rounded-xl border border-sand-border bg-white/95 px-3 py-2 flex items-center gap-2 text-xs font-semibold text-adriatic">
+                    <UmbrellaIcon className="h-4 w-4 text-umbrella-free shrink-0" />
+                    <span>Reception, Wi-Fi Fibra &amp; Area Kids</span>
+                  </div>
                 </div>
-
-                {mobileViewMode === "panoramic" ? (
-                  <div className="grid grid-cols-[1fr_54px_1fr] items-center gap-2">
-                    {/* Lato Levante Cols 1-6 */}
-                    <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
-                      {leftWing.map(renderUmbrellaButton)}
-                    </div>
-
-                    {/* Central Wooden Walkway */}
-                    <div
-                      aria-label="Passerella centrale"
-                      className="flex h-full min-h-[48px] flex-col items-center justify-center rounded-xl border border-dashed border-amber-800/30 bg-[#EFE6D8] px-1 text-center"
-                    >
-                      <span className="text-[9px] font-bold uppercase tracking-wider text-amber-950/75 leading-tight">
-                        Passe-
-                        <br />
-                        rella
-                      </span>
-                    </div>
-
-                    {/* Lato Ponente Cols 7-12 */}
-                    <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
-                      {rightWing.map(renderUmbrellaButton)}
-                    </div>
-                  </div>
-                ) : (
-                  /* Compact Mobile Grid per Row (Zero horizontal scroll on 375px) */
-                  <div className="space-y-2.5">
-                    <div>
-                      <span className="text-[11px] font-semibold text-slate-500 block mb-1.5">
-                        Lato Levante (01–06)
-                      </span>
-                      <div className="grid grid-cols-6 gap-1.5">
-                        {leftWing.map(renderUmbrellaButton)}
-                      </div>
-                    </div>
-                    <div className="rounded-lg bg-[#EFE6D8] py-1 text-center text-[10px] font-bold uppercase tracking-widest text-amber-950/75">
-                      Passerella Centrale in Legno
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-semibold text-slate-500 block mb-1.5">
-                        Lato Ponente (07–12)
-                      </span>
-                      <div className="grid grid-cols-6 gap-1.5">
-                        {rightWing.map(renderUmbrellaButton)}
-                      </div>
-                    </div>
-                  </div>
-                )}
               </div>
-            );
-          })}
-
-          {/* Beach Club Services Base Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
-            <div className="rounded-xl border border-sand-border bg-white px-3.5 py-2.5 flex items-center gap-2.5 text-xs font-semibold text-adriatic">
-              <Coffee className="h-4 w-4 text-terracotta shrink-0" />
-              <span>Sunset Bar &amp; Ristorante di Pesce</span>
-            </div>
-            <div className="rounded-xl border border-sand-border bg-white px-3.5 py-2.5 flex items-center gap-2.5 text-xs font-semibold text-adriatic">
-              <ShowerHead className="h-4 w-4 text-adriatic shrink-0" />
-              <span>Docce Calde Solari &amp; Cabine Private</span>
-            </div>
-            <div className="rounded-xl border border-sand-border bg-white px-3.5 py-2.5 flex items-center gap-2.5 text-xs font-semibold text-adriatic">
-              <UmbrellaIcon className="h-4 w-4 text-umbrella-free shrink-0" />
-              <span>Reception, Wi-Fi Fibra &amp; Area Kids</span>
             </div>
           </div>
         </div>
@@ -415,23 +535,31 @@ export function InteractiveBeachMap({
               className="w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-sand-border bg-white p-6 shadow-coastal-lg"
             >
               <div className="flex items-start justify-between gap-3 border-b border-sand-border pb-4">
-                <div>
-                  <span className="inline-block rounded-full bg-adriatic-soft px-3 py-0.5 text-xs font-bold text-adriatic">
-                    Postazione #{inspectedItem.umbrella.number} • Fila{" "}
-                    {inspectedItem.umbrella.row}
-                  </span>
-                  <h3
-                    id="umbrella-drawer-title"
-                    className="mt-1.5 font-serif text-2xl text-adriatic"
-                  >
-                    Ombrellone {inspectedItem.umbrella.code}
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    {inspectedItem.umbrella.zoneLabel} •{" "}
-                    {inspectedItem.umbrella.column <= 6
-                      ? "Lato Levante"
-                      : "Lato Ponente"}
-                  </p>
+                <div className="flex items-center gap-3">
+                  <div className="rounded-2xl beach-sand-surface p-2 border border-[#DFC9A6]">
+                    <BeachUmbrellaIcon
+                      status={getStatus(inspectedItem)}
+                      className="w-12 h-11"
+                    />
+                  </div>
+                  <div>
+                    <span className="inline-block rounded-full bg-adriatic-soft px-3 py-0.5 text-xs font-bold text-adriatic">
+                      Postazione #{inspectedItem.umbrella.number} • Fila{" "}
+                      {inspectedItem.umbrella.row}
+                    </span>
+                    <h3
+                      id="umbrella-drawer-title"
+                      className="mt-1 font-serif text-2xl text-adriatic"
+                    >
+                      Ombrellone {inspectedItem.umbrella.code}
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      {inspectedItem.umbrella.zoneLabel} •{" "}
+                      {inspectedItem.umbrella.column <= 6
+                        ? "Lato Levante"
+                        : "Lato Ponente"}
+                    </p>
+                  </div>
                 </div>
                 <button
                   type="button"
