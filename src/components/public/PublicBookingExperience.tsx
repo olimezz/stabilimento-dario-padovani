@@ -3,8 +3,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDown,
+  Compass,
   Filter,
   Loader2,
+  MousePointerClick,
+  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import {
@@ -102,7 +105,6 @@ export function PublicBookingExperience({
         setContinuousCount(data.continuousAvailableCount);
         setSplitProposals(data.splitStayProposals);
 
-        // If current single umbrella is no longer free for the new range, deselect it
         setSelectedUmbrellaId((prevId) => {
           if (!prevId) return null;
           const item = data.availability.find((a) => a.umbrella.id === prevId);
@@ -111,7 +113,6 @@ export function PublicBookingExperience({
             : null;
         });
 
-        // Auto-select top Split-Stay proposal when 0 single umbrellas are continuously free
         if (
           data.continuousAvailableCount === 0 &&
           data.splitStayProposals.length > 0
@@ -172,7 +173,6 @@ export function PublicBookingExperience({
       setEndDate(addDaysIso(today, 4));
       setSelectedSplitProposalId(null);
     } else if (preset === "WEEKEND") {
-      // Find upcoming Saturday & Sunday
       const dt = parseIsoDateUTC(today);
       const day = dt.getUTCDay();
       const daysUntilSat = (6 - day + 7) % 7 || 7;
@@ -237,15 +237,45 @@ export function PublicBookingExperience({
         {/* 3. Sezione Core — Mappa Interattiva, Ricerca Smart & Calcolatore */}
         <section
           id="prenota"
-          className="scroll-mt-20 py-10 sm:py-14 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+          className="scroll-mt-24 py-8 sm:py-14 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8"
         >
-          {/* Instant Filter Bar */}
-          <div className="rounded-3xl border border-sand-border bg-white p-4 sm:p-5 shadow-coastal mb-6">
+          {/* Editorial Section Header + 3-Step Visual Guide */}
+          <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <span className="font-cursive text-2xl sm:text-3xl font-bold text-adriatic-light block leading-none">
+                Scegli il tuo posto al sole
+              </span>
+              <h2
+                style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)" }}
+                className="mt-1 font-serif font-extrabold text-adriatic tracking-tight"
+              >
+                Mappa Interattiva della Spiaggia
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-sand-border px-3.5 py-2 text-adriatic shadow-2xs">
+                <Compass className="h-3.5 w-3.5 text-adriatic-light" />
+                1. Filtra date e fila
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-sand-border px-3.5 py-2 text-adriatic shadow-2xs">
+                <MousePointerClick className="h-3.5 w-3.5 text-terracotta" />
+                2. Tocca l&apos;ombrellone
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-sand-border px-3.5 py-2 text-adriatic shadow-2xs">
+                <ShieldCheck className="h-3.5 w-3.5 text-umbrella-free" />
+                3. Blocco immediato online
+              </span>
+            </div>
+          </div>
+
+          {/* Instant Filter Command Bar */}
+          <div className="rounded-[28px] border border-sand-border bg-white p-4 sm:p-5 shadow-coastal mb-6">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-adriatic mr-1">
-                  <Filter className="h-3.5 w-3.5 text-terracotta" />
-                  Filtra Fila:
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-adriatic mr-1.5">
+                  <Filter className="h-3.5 w-3.5 text-adriatic-light" />
+                  Fila:
                 </span>
                 {[
                   { label: "Tutte (60)", value: null },
@@ -259,10 +289,10 @@ export function PublicBookingExperience({
                     key={opt.label}
                     type="button"
                     onClick={() => setRowFilter(opt.value)}
-                    className={`min-h-[44px] rounded-xl px-3.5 text-xs font-semibold transition-colors ${
+                    className={`min-h-[44px] rounded-full px-4 text-xs font-bold transition-all ${
                       rowFilter === opt.value
-                        ? "bg-adriatic text-white"
-                        : "border border-sand-border bg-sand text-slate-700 hover:border-adriatic"
+                        ? "bg-adriatic text-white shadow-xs"
+                        : "border border-sand-border bg-sand text-adriatic hover:border-adriatic-light hover:bg-white"
                     }`}
                   >
                     {opt.label}
@@ -270,18 +300,18 @@ export function PublicBookingExperience({
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
                 {/* Only Available Toggle */}
                 <button
                   type="button"
                   onClick={() => setOnlyAvailable((v) => !v)}
-                  className={`min-h-[44px] rounded-xl border px-3.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-full border px-4 text-xs font-bold transition-colors ${
                     onlyAvailable
                       ? "border-umbrella-free bg-emerald-50 text-umbrella-free"
-                      : "border-sand-border bg-sand text-slate-700"
+                      : "border-sand-border bg-sand text-adriatic hover:border-umbrella-free/60"
                   }`}
                 >
-                  {onlyAvailable ? "✓ Solo disponibili" : "Solo disponibili"}
+                  {onlyAvailable ? "✓ Solo liberi" : "Solo liberi"}
                 </button>
 
                 {/* Manual Ricerca Smart Toggle */}
@@ -290,15 +320,19 @@ export function PublicBookingExperience({
                   onClick={() => {
                     const next = !smartSearchManual;
                     setSmartSearchManual(next);
-                    if (next && splitProposals.length > 0 && !selectedSplitProposalId) {
+                    if (
+                      next &&
+                      splitProposals.length > 0 &&
+                      !selectedSplitProposalId
+                    ) {
                       setSelectedUmbrellaId(null);
                       setSelectedSplitProposalId(splitProposals[0].id);
                     }
                   }}
-                  className={`min-h-[44px] inline-flex items-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] inline-flex items-center gap-1.5 rounded-full border px-4 text-xs font-bold transition-colors ${
                     smartSearchManual || continuousCount === 0
-                      ? "border-umbrella-smart bg-amber-50 text-amber-950"
-                      : "border-sand-border bg-sand text-slate-700 hover:border-umbrella-smart"
+                      ? "border-umbrella-smart bg-amber-50 text-amber-950 shadow-2xs"
+                      : "border-sand-border bg-sand text-adriatic hover:border-umbrella-smart"
                   }`}
                 >
                   <Sparkles className="h-3.5 w-3.5 text-umbrella-smart" />
@@ -312,8 +346,8 @@ export function PublicBookingExperience({
                 </button>
 
                 {loadingMap && (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-adriatic">
-                    <Loader2 className="h-4 w-4 animate-spin text-terracotta" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-adriatic">
+                    <Loader2 className="h-4 w-4 animate-spin text-adriatic-light" />
                     Aggiornamento...
                   </span>
                 )}
@@ -321,32 +355,32 @@ export function PublicBookingExperience({
             </div>
 
             {/* Live Availability Status Strip */}
-            <div className="mt-3.5 pt-3 border-t border-sand-border flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-              <span>
-                Disponibilità per{" "}
-                <strong className="text-adriatic">
-                  {formatItalianDateShort(startDate)} –{" "}
+            <div className="mt-3.5 pt-3 border-t border-sand-border flex flex-wrap items-center justify-between gap-2 text-xs text-[#666666]">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-sand px-3 py-1 font-bold text-adriatic border border-sand-border tabular-nums">
+                  {formatItalianDateShort(startDate)} →{" "}
                   {formatItalianDateShort(endDate, true)}
-                </strong>
-                :{" "}
+                </span>
                 {continuousCount > 0 ? (
-                  <strong className="text-umbrella-free">
-                    {continuousCount} ombrelloni liberi per tutto il periodo
-                  </strong>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 font-bold text-umbrella-free tabular-nums">
+                    <span className="h-2 w-2 rounded-full bg-umbrella-free" />
+                    {continuousCount} ombrelloni liberi tutto il periodo
+                  </span>
                 ) : (
-                  <strong className="text-umbrella-smart">
-                    0 ombrelloni singoli continui • {splitProposals.length}{" "}
-                    combinazioni Ricerca Smart disponibili
-                  </strong>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-300 px-3 py-1 font-bold text-amber-900 tabular-nums">
+                    <Sparkles className="h-3.5 w-3.5 text-umbrella-smart" />
+                    0 singoli continui • {splitProposals.length} soluzioni
+                    Split-Stay pronte
+                  </span>
                 )}
-              </span>
-              <span className="text-[11px] text-slate-500">
-                Tocca qualsiasi ombrellone per dotazione e dettagli
+              </div>
+              <span className="text-[11px] font-medium text-[#666666]">
+                Tocca un ombrellone sulla sabbia per vedere dotazione e prezzo
               </span>
             </div>
           </div>
 
-          {/* 2-Column Desktop Layout (70% Map & Split-Stay / 30% Sticky Summary) */}
+          {/* 2-Column Desktop Layout (68% Map & Split-Stay / 32% Sticky Beach Pass) */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-8 space-y-6">
               {showSplitStayBanner && (
@@ -409,10 +443,10 @@ export function PublicBookingExperience({
       </main>
 
       {/* Mobile Sticky Bottom Booking CTA Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-sand-border bg-white/95 backdrop-blur-md px-4 py-3 shadow-coastal-lg lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-sand-border bg-white/95 backdrop-blur-xl px-4 py-3 shadow-[0_-10px_30px_-10px_rgba(10,79,150,0.18)] lg:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
           <div className="min-w-0">
-            <span className="block text-[11px] font-semibold text-slate-500 truncate">
+            <span className="block text-[11px] font-semibold text-[#666666] truncate">
               {formatItalianDateShort(startDate)} –{" "}
               {formatItalianDateShort(endDate)} •{" "}
               {activeSplitProposal
@@ -421,9 +455,9 @@ export function PublicBookingExperience({
                     .join("→")})`
                 : selectedUmbrella
                 ? `Postazione ${selectedUmbrella.code}`
-                : "Scegli postazione"}
+                : "Scegli sulla mappa"}
             </span>
-            <span className="text-lg font-bold text-adriatic">
+            <span className="text-lg font-extrabold text-adriatic tabular-nums">
               {liveTotalCents > 0 ? formatEuro(liveTotalCents) : "Da €20/gg"}
             </span>
           </div>
@@ -434,7 +468,7 @@ export function PublicBookingExperience({
                 ? "#riepilogo-checkout"
                 : "#prenota"
             }
-            className="min-h-[48px] shrink-0 inline-flex items-center gap-1.5 rounded-full bg-terracotta px-4 py-2.5 text-xs sm:text-sm font-bold text-adriatic shadow-xs hover:bg-terracotta-hover transition-colors"
+            className="min-h-[48px] shrink-0 inline-flex items-center gap-1.5 rounded-full bg-terracotta px-5 py-2.5 text-xs sm:text-sm font-extrabold text-adriatic shadow-xs hover:bg-terracotta-hover transition-colors"
           >
             <span>Procedi alla prenotazione</span>
             <ArrowDown className="h-4 w-4" />

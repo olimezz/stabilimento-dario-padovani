@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useCallback, useState } from "react";
@@ -14,7 +15,6 @@ import {
   LogOut,
   Percent,
   Sparkles,
-  SunMedium,
   TrendingUp,
   Umbrella as UmbrellaIcon,
   Waves,
@@ -84,9 +84,11 @@ export function AdminDashboardClient({
       <header className="sticky top-0 z-30 border-b border-sand-border bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-adriatic text-white">
-              <SunMedium className="h-5 w-5 text-terracotta" />
-            </span>
+            <img
+              src="/images/logo.png"
+              alt="Logo Dario Padovani"
+              className="h-11 w-11 rounded-full object-cover bg-white p-0.5 border border-sand-border shadow-2xs shrink-0"
+            />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="font-cursive text-2xl sm:text-3xl font-bold text-adriatic-light leading-none">

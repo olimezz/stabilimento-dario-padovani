@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useState } from "react";
@@ -9,7 +10,6 @@ import {
   Loader2,
   Lock,
   ShieldCheck,
-  SunMedium,
 } from "lucide-react";
 import { adminLoginSchema } from "@/lib/validation";
 
@@ -70,10 +70,12 @@ export default function AdminLoginPage() {
         </Link>
 
         <div className="rounded-3xl border border-sand-border bg-white p-7 sm:p-9 shadow-coastal-lg">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-adriatic text-white">
-              <SunMedium className="h-5 w-5 text-terracotta" />
-            </span>
+          <div className="flex items-center gap-3.5 mb-6">
+            <img
+              src="/images/logo.png"
+              alt="Logo Dario Padovani"
+              className="h-14 w-14 rounded-full object-cover bg-white p-0.5 border border-sand-border shadow-xs shrink-0"
+            />
             <div>
               <span className="text-[11px] font-bold uppercase tracking-widest text-adriatic-light block">
                 Area Riservata Direzione

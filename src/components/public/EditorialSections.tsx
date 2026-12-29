@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useState } from "react";
@@ -5,11 +6,15 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Cookie,
+  Crown,
   Handshake,
+  HelpCircle,
   LifeBuoy,
   Mail,
   MapPin,
@@ -18,12 +23,10 @@ import {
   Send,
   ShowerHead,
   Smile,
-  Sparkles,
   Star,
   Sun,
   Umbrella,
   UtensilsCrossed,
-  Waves,
 } from "lucide-react";
 import {
   ConsentScriptGate,
@@ -33,98 +36,114 @@ import { contactInquirySchema } from "@/lib/validation";
 
 const QUICK_SERVICES = [
   {
+    num: "01",
     icon: Umbrella,
     title: "SPIAGGIA ATTREZZATA",
     description: "Assistenza spiaggia a tuo servizio e lettini confortevoli",
   },
   {
+    num: "02",
     icon: Smile,
     title: "BAMBINI FELICI",
     description: "Area giochi, animazione e tanto divertimento",
   },
   {
+    num: "03",
     icon: ShowerHead,
     title: "SERVIZI TOP",
     description: "Docce calde, cabine e area relax",
   },
   {
+    num: "04",
     icon: UtensilsCrossed,
     title: "BAR E RISTORAZIONE",
     description: "Colazioni, snack e aperitivi fronte mare",
   },
   {
+    num: "05",
     icon: LifeBuoy,
     title: "SICUREZZA SEMPRE",
     description: "Bagnini qualificati e primo soccorso",
   },
 ];
 
-const EXPERIENCE_CARDS = [
+const BENTO_EXPERIENCES = [
   {
     title: "IL NOSTRO LIDO",
-    description: "Scopri gli spazi e l'atmosfera",
-    badge: "Dal 1972 a Montesilvano",
-    gradient: "from-[#0A4F96] via-[#0077B6] to-[#36A2D5]",
-    icon: Waves,
+    subtitle: "Scopri gli spazi e l'atmosfera",
+    detail:
+      "File ampie e ordinate, sabbia dorata curata ogni alba e accoglienza familiare dal 1972 sul lungomare di Montesilvano.",
+    badge: "Dal 1972 • Montesilvano",
+    image: "/images/card-lido.png",
+    spanClass: "lg:col-span-7",
   },
   {
     title: "PER I PIÙ PICCOLI",
-    description: "Divertimento e sicurezza sempre garantiti",
+    subtitle: "Divertimento e sicurezza sempre garantiti",
+    detail:
+      "Fondale basso ideale per i bimbi, area giochi dedicata sulla sabbia e animazione coinvolgente.",
     badge: "Famiglie & Bimbi",
-    gradient: "from-[#0077B6] via-[#0096C7] to-[#48CAE4]",
-    icon: Smile,
+    image: "/images/card-kids.png",
+    spanClass: "lg:col-span-5",
   },
   {
     title: "BAR & FOOD",
-    description: "Gusta il meglio direttamente in spiaggia",
-    badge: "Colazioni & Aperitivi",
-    gradient: "from-[#0D47A1] via-[#0A4F96] to-[#0077B6]",
-    icon: UtensilsCrossed,
+    subtitle: "Gusta il meglio direttamente in spiaggia",
+    detail:
+      "Dalla colazione vista mare ai pranzi leggeri, fino agli aperitivi al tramonto con i piedi nella sabbia.",
+    badge: "Colazioni • Pranzi • Spritz",
+    image: "/images/card-food.png",
+    spanClass: "lg:col-span-5",
   },
   {
     title: "ATTIVITÀ",
-    description: "Sport, corsi e tanto divertimento",
-    badge: "Pilates, Fitness & Eventi",
-    gradient: "from-[#0A4F96] via-[#1B75BC] to-[#FCA311]",
-    icon: Sparkles,
+    subtitle: "Sport, corsi e tanto divertimento",
+    detail:
+      "Risveglio muscolare, pilates e ginnastica posturale in riva al mare (in collaborazione con Palestra Zenit), musica ed eventi estivi.",
+    badge: "Benessere & Sport in Riva",
+    image: "/images/card-activities.png",
+    spanClass: "lg:col-span-7",
   },
 ];
 
 const PRICING_TIERS = [
   {
     zone: "Fila 1 • Fronte Mare VIP",
+    subtitle: "L'orizzonte dell'Adriatico senza alcun ostacolo",
     price: "€35",
     unit: "/ giorno",
     highlight: true,
     perks: [
       "1 Ombrellone King Size + 2 Lettini Maxi con cuscino",
-      "Vista mare frontale senza ostacoli",
-      "Cassaforte solare & tavolino in teak",
-      "Ordini bar con consegna prioritaria all'ombrellone",
+      "Vista mare frontale a pochi passi dalla battigia",
+      "Cassaforte solare & tavolino di cortesia in teak",
+      "Servizio Bar & Food con consegna prioritaria",
     ],
   },
   {
     zone: "Fila 2–3 • Centrale Standard",
+    subtitle: "Il perfetto equilibrio tra riva e servizi",
     price: "€25",
     unit: "/ giorno",
     highlight: false,
     perks: [
       "1 Ombrellone Classico Adriatico + 2 Lettini reclinabili",
-      "Posizione centrale tra mare e servizi",
+      "Posizione centrale comodissima per tutta la famiglia",
       "Tavolino portaoggetti con gancio borse",
-      "Accesso diretto alla passerella in legno",
+      "Accesso immediato alla passerella centrale in legno",
     ],
   },
   {
     zone: "Fila 4–5 • Pineta & Relax",
+    subtitle: "Tranquillità, brezza e vicinanza all'Area Giochi",
     price: "€20",
     unit: "/ giorno",
     highlight: false,
     perks: [
-      "1 Ombrellone Ampio Ventilato + 2 Lettini",
-      "Distanziamento generoso e brezza ventilata",
-      "Vicinanza immediata a Bar & Food, docce calde e Area Giochi",
-      "La soluzione più amata per soggiorni di 2+ settimane",
+      "1 Ombrellone Ampio Ventilato + 2 Lettini prendisole",
+      "Spazi generosi e atmosfera rilassata",
+      "A due passi da Bar & Food, docce calde e Area Kids",
+      "Ideale per soggiorni lunghi di 1 o 2 settimane (-10% / -15%)",
     ],
   },
 ];
@@ -146,13 +165,6 @@ const REVIEWS = [
       "Ottimo stabilimento! Struttura pulita, bagnini attenti e ristorazione ottima, ci torniamo ogni estate.",
   },
   {
-    author: "Giuseppe S.",
-    rating: 4,
-    stay: "Recensione Google • Famiglia",
-    quote:
-      "Perfetto per le famiglie. L'area giochi e l'animazione tengono impegnati i bambini mentre noi ci rilassiamo. Dario e Adriana sono gentilissimi.",
-  },
-  {
     author: "Francesca M.",
     rating: 5,
     stay: "Recensione Google • Servizi & Bar",
@@ -165,6 +177,36 @@ const REVIEWS = [
     stay: "Recensione Google • Montesilvano",
     quote:
       "Cortesia, cura nei dettagli e ambiente rilassante. Una sicurezza a Montesilvano.",
+  },
+  {
+    author: "Giuseppe S.",
+    rating: 4,
+    stay: "Recensione Google • Famiglia",
+    quote:
+      "Perfetto per le famiglie. L'area giochi e l'animazione tengono impegnati i bambini mentre noi ci rilassiamo. Dario e Adriana sono gentilissimi.",
+  },
+];
+
+const FAQS = [
+  {
+    q: "Cos'è la Ricerca Smart (Split-Stay) quando la spiaggia sembra al completo?",
+    a: "Nelle settimane centrali d'estate (come Ferragosto) è raro trovare un singolo ombrellone libero per 7 o 14 giorni consecutivi. Il nostro algoritmo Ricerca Smart combina automaticamente 2 postazioni vicine o adiacenti sulla stessa fila (con un solo cambio a metà soggiorno assistito dal nostro staff) garantendoti il 100% delle giornate e mantenendo lo sconto multi-giorno!",
+  },
+  {
+    q: "Cosa è sempre incluso nella prenotazione di ogni ombrellone?",
+    a: "Ogni postazione include sempre 1 ombrellone numerato riservato e 2 lettini prendisole reclinabili (King Size con cuscino in Fila 1 VIP), oltre all'utilizzo dell'area giochi bimbi, Wi-Fi in spiaggia, assistenza bagnini e servizi igienici.",
+  },
+  {
+    q: "Come vengono applicati gli sconti per soggiorni settimanali o bisettimanali?",
+    a: "Il motore di calcolo applica automaticamente il -10% su tutte le prenotazioni da 7 a 13 giornate e il -15% da 14 giornate in su, anche quando prenoti tramite una combinazione Ricerca Smart Split-Stay.",
+  },
+  {
+    q: "Posso aggiungere cabina privata, lettino extra o parcheggio?",
+    a: "Certamente! Nel pannello Beach Pass accanto alla mappa puoi aggiungere con un tocco fino a 2 lettini extra (€8/gg), sedie regista (€5/gg), cabina spogliatoio privata (€12/gg) e posto auto riservato ombreggiato (€10/gg).",
+  },
+  {
+    q: "Dove si trova lo stabilimento e quali sono i contatti rapidi?",
+    a: "Siamo sul lungomare di Montesilvano (PE) in Viale Aldo Moro 135. Per qualsiasi esigenza immediata puoi scriverci su WhatsApp o chiamarci al +39 375 740 7689.",
   },
 ];
 
@@ -190,7 +232,8 @@ function WaveAccent() {
 
 export function EditorialSections() {
   const { openPreferences } = useCookieConsent();
-  const [reviewIdx, setReviewIdx] = useState(0);
+  const [reviewStartIdx, setReviewStartIdx] = useState(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   // Quick Contact Form State
   const [cName, setCName] = useState("");
@@ -262,17 +305,20 @@ export function EditorialSections() {
     }
   };
 
-  const currentReview = REVIEWS[reviewIdx];
+  // Compute 3 visible reviews on desktop starting from reviewStartIdx
+  const visibleReviews = [0, 1, 2].map(
+    (offset) => REVIEWS[(reviewStartIdx + offset) % REVIEWS.length]
+  );
 
   return (
     <>
-      {/* Quick Services 5-Icon Strip (verbatim from newdariopadovani.com) */}
+      {/* 1. Signature 5 Value Pillars */}
       <section
         id="servizi"
-        className="py-14 sm:py-16 border-t border-sand-border bg-white"
+        className="scroll-mt-24 py-14 sm:py-20 border-t border-sand-border bg-white"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {QUICK_SERVICES.map((srv, idx) => {
               const Icon = srv.icon;
               return (
@@ -282,12 +328,15 @@ export function EditorialSections() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.35, delay: idx * 0.04 }}
-                  className="group text-center px-3 py-4 lg:border-r lg:last:border-r-0 border-sand-border"
+                  className="group relative overflow-hidden rounded-[26px] border border-sand-border bg-sand/75 p-5 hover:bg-white hover:shadow-coastal hover:-translate-y-1 transition-all"
                 >
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-sand text-adriatic-light transition-transform group-hover:scale-110 group-hover:bg-adriatic-light group-hover:text-white shadow-2xs">
-                    <Icon className="h-7 w-7" />
+                  <span className="pointer-events-none absolute top-3 right-4 font-serif text-3xl font-extrabold text-adriatic/8 select-none">
+                    {srv.num}
+                  </span>
+                  <div className="mb-4 flex h-13 w-13 items-center justify-center rounded-2xl bg-white border border-sand-border text-adriatic-light transition-colors group-hover:bg-adriatic group-hover:text-terracotta shadow-2xs">
+                    <Icon className="h-6 w-6" />
                   </div>
-                  <h3 className="font-serif text-sm font-bold tracking-wide text-adriatic">
+                  <h3 className="font-serif text-sm font-extrabold tracking-wide text-adriatic">
                     {srv.title}
                   </h3>
                   <p className="mt-1.5 text-xs sm:text-sm text-[#666666] leading-relaxed">
@@ -300,8 +349,8 @@ export function EditorialSections() {
         </div>
       </section>
 
-      {/* "Vivi il mare, ogni giorno." 4 Experience Cards */}
-      <section className="py-16 sm:py-20 border-t border-sand-border bg-sand">
+      {/* 2. "Vivi il mare, ogni giorno." — Asymmetric Editorial Photo Bento Grid */}
+      <section className="py-16 sm:py-24 border-t border-sand-border bg-sand">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -310,59 +359,82 @@ export function EditorialSections() {
             transition={{ duration: 0.4 }}
             className="text-center max-w-2xl mx-auto"
           >
+            <span className="inline-block rounded-full bg-white border border-sand-border px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-adriatic-light mb-3 shadow-2xs">
+              L&apos;Esperienza Dario Padovani
+            </span>
             <h2
-              style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.4rem)" }}
-              className="font-cursive font-bold text-adriatic flex flex-wrap items-center justify-center gap-3"
+              style={{ fontSize: "clamp(2.4rem, 4.8vw, 3.6rem)" }}
+              className="font-cursive font-bold text-adriatic flex flex-wrap items-center justify-center gap-3 leading-none"
             >
               <Sun className="h-8 w-8 text-terracotta shrink-0" />
               <span>Vivi il mare, ogni giorno.</span>
               <WaveAccent />
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#666666]">
+            <p className="mt-3 text-sm sm:text-base text-[#666666]">
               Tanti servizi pensati per farti vivere un&apos;estate
-              indimenticabile.
+              indimenticabile, dalla mattina all&apos;aperitivo al tramonto.
             </p>
           </motion.div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {EXPERIENCE_CARDS.map((card, i) => {
-              const Icon = card.icon;
-              return (
-                <motion.div
-                  key={card.title}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.38, delay: i * 0.05 }}
-                  className="group overflow-hidden rounded-[28px] border border-sand-border bg-white shadow-coastal hover:-translate-y-1 transition-transform"
-                >
-                  <div
-                    className={`relative h-36 bg-gradient-to-br ${card.gradient} p-5 flex flex-col justify-between text-white`}
-                  >
-                    <span className="self-start rounded-full bg-white/20 backdrop-blur-xs px-3 py-1 text-[11px] font-bold">
+          {/* Asymmetric Bento Grid with Official Photography */}
+          <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
+            {BENTO_EXPERIENCES.map((card, i) => (
+              <motion.article
+                key={card.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.42, delay: i * 0.06 }}
+                className={`${card.spanClass} group relative min-h-[300px] sm:min-h-[340px] overflow-hidden rounded-[32px] bg-adriatic shadow-coastal-lg`}
+              >
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                />
+                {/* Cinematic Multi-stop Dark Gradient Vignette */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#041E3A]/92 via-[#062C54]/40 to-black/10"
+                />
+
+                <div className="relative z-10 flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between p-6 sm:p-8 text-white">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full border border-white/30 bg-white/18 backdrop-blur-md px-3.5 py-1 text-xs font-bold text-white">
                       {card.badge}
                     </span>
-                    <Icon className="h-10 w-10 text-white/90 self-end transition-transform group-hover:scale-110" />
+                    <a
+                      href="#prenota"
+                      aria-label={`Prenota ora — ${card.title}`}
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white transition-all group-hover:bg-terracotta group-hover:text-adriatic"
+                    >
+                      <ArrowUpRight className="h-5 w-5" />
+                    </a>
                   </div>
-                  <div className="p-5 text-center">
-                    <h3 className="font-serif text-base font-bold text-adriatic">
+
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-widest text-terracotta block">
+                      {card.subtitle}
+                    </span>
+                    <h3 className="mt-1 font-serif text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                       {card.title}
                     </h3>
-                    <p className="mt-1.5 text-sm text-[#666666]">
-                      {card.description}
+                    <p className="mt-2 max-w-lg text-xs sm:text-sm text-sky-100/95 leading-relaxed">
+                      {card.detail}
                     </p>
                   </div>
-                </motion.div>
-              );
-            })}
+                </div>
+              </motion.article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Tariffe Trasparenti per Fila */}
+      {/* 3. Luxury Tiered Pricing Section (#listino) */}
       <section
         id="listino"
-        className="py-16 sm:py-20 border-t border-sand-border bg-white"
+        className="scroll-mt-24 py-16 sm:py-24 border-t border-sand-border bg-white"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -372,60 +444,108 @@ export function EditorialSections() {
             transition={{ duration: 0.4 }}
             className="text-center max-w-2xl mx-auto"
           >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-adriatic-light">
+            <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-adriatic-light">
               Listino Ufficiale Trasparente
             </span>
             <h2
-              style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.65rem)" }}
-              className="mt-2 font-serif font-bold text-adriatic"
+              style={{ fontSize: "clamp(1.85rem, 3.4vw, 2.75rem)" }}
+              className="mt-2 font-serif font-extrabold text-adriatic tracking-tight"
             >
-              Tariffe chiare per ogni fila, sconti automatici sui soggiorni lunghi
+              Tariffe chiare per ogni fila, zero sorprese al checkout
             </h2>
-            <p className="mt-2 text-sm text-[#666666]">
-              Weekend (Sab–Dom): <strong>+20%</strong> • Alta Stagione (Agosto):{" "}
-              <strong>+30%</strong> • Soggiorni ≥ 7 giorni:{" "}
-              <strong className="text-umbrella-free">-10%</strong> • Soggiorni ≥
-              14 giorni: <strong className="text-umbrella-free">-15%</strong>
-            </p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
+              <span className="rounded-full bg-sand border border-sand-border px-3.5 py-1.5 text-adriatic">
+                Weekend (Sab–Dom): +20%
+              </span>
+              <span className="rounded-full bg-sand border border-sand-border px-3.5 py-1.5 text-adriatic">
+                Agosto Alta Stagione: +30%
+              </span>
+              <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 text-umbrella-free">
+                Da 7 giorni: -10%
+              </span>
+              <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 text-umbrella-free">
+                Da 14 giorni: -15%
+              </span>
+            </div>
           </motion.div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch">
             {PRICING_TIERS.map((tier, idx) => (
               <motion.div
                 key={tier.zone}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.38, delay: idx * 0.06 }}
-                className={`rounded-[28px] border p-6 sm:p-8 flex flex-col justify-between ${
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                className={`relative rounded-[32px] p-7 sm:p-8 flex flex-col justify-between transition-transform hover:-translate-y-1 ${
                   tier.highlight
-                    ? "border-2 border-adriatic bg-sand shadow-coastal-lg"
-                    : "border-sand-border bg-white shadow-coastal"
+                    ? "bg-gradient-to-b from-adriatic via-[#08427E] to-[#062E5B] text-white shadow-[0_24px_60px_-15px_rgba(10,79,150,0.45)] ring-4 ring-terracotta/50"
+                    : "border border-sand-border bg-sand/60 text-[#333333] shadow-coastal"
                 }`}
               >
                 <div>
-                  {tier.highlight && (
-                    <span className="inline-block rounded-full bg-adriatic px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white mb-3">
-                      Più Richiesta • Esperienza Fronte Mare
+                  {tier.highlight ? (
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-terracotta px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-adriatic mb-4">
+                      <Crown className="h-3.5 w-3.5" />
+                      Più Richiesta • Fronte Mare
+                    </div>
+                  ) : (
+                    <span className="inline-block rounded-full bg-white border border-sand-border px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-adriatic-light mb-4">
+                      Postazione Completa
                     </span>
                   )}
-                  <h3 className="font-serif text-xl font-bold text-adriatic">
+
+                  <h3
+                    className={`font-serif text-xl sm:text-2xl font-extrabold ${
+                      tier.highlight ? "text-white" : "text-adriatic"
+                    }`}
+                  >
                     {tier.zone}
                   </h3>
-                  <div className="mt-3 flex items-baseline gap-1">
-                    <span className="text-4xl font-extrabold text-adriatic">
+                  <p
+                    className={`mt-1 text-xs ${
+                      tier.highlight ? "text-sky-100/85" : "text-[#666666]"
+                    }`}
+                  >
+                    {tier.subtitle}
+                  </p>
+
+                  <div className="mt-5 flex items-baseline gap-1.5 tabular-nums">
+                    <span
+                      className={`font-serif text-4xl sm:text-5xl font-extrabold ${
+                        tier.highlight ? "text-terracotta" : "text-adriatic"
+                      }`}
+                    >
                       {tier.price}
                     </span>
-                    <span className="text-sm text-[#666666]">{tier.unit}</span>
+                    <span
+                      className={`text-sm font-medium ${
+                        tier.highlight ? "text-sky-100" : "text-[#666666]"
+                      }`}
+                    >
+                      {tier.unit}
+                    </span>
                   </div>
 
-                  <ul className="mt-6 space-y-2.5 border-t border-sand-border pt-5">
+                  <ul
+                    className={`mt-6 space-y-3 border-t pt-6 ${
+                      tier.highlight ? "border-white/15" : "border-sand-border"
+                    }`}
+                  >
                     {tier.perks.map((perk) => (
                       <li
                         key={perk}
-                        className="flex items-start gap-2.5 text-sm text-[#333333]"
+                        className={`flex items-start gap-2.5 text-sm ${
+                          tier.highlight ? "text-sky-50" : "text-[#333333]"
+                        }`}
                       >
-                        <CheckCircle2 className="h-4 w-4 text-umbrella-free shrink-0 mt-0.5" />
+                        <CheckCircle2
+                          className={`h-4 w-4 shrink-0 mt-0.5 ${
+                            tier.highlight
+                              ? "text-terracotta"
+                              : "text-umbrella-free"
+                          }`}
+                        />
                         <span>{perk}</span>
                       </li>
                     ))}
@@ -434,13 +554,14 @@ export function EditorialSections() {
 
                 <a
                   href="#prenota"
-                  className={`mt-7 min-h-[48px] w-full inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold transition-colors ${
+                  className={`mt-8 min-h-[50px] w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold uppercase tracking-wide transition-all ${
                     tier.highlight
-                      ? "bg-terracotta text-adriatic hover:bg-terracotta-hover"
-                      : "bg-sand text-adriatic border-2 border-adriatic/20 hover:bg-adriatic hover:text-white"
+                      ? "bg-terracotta text-adriatic hover:bg-terracotta-hover shadow-lg"
+                      : "bg-white text-adriatic border-2 border-adriatic/20 hover:bg-adriatic hover:text-white"
                   }`}
                 >
-                  Verifica disponibilità sulla mappa
+                  <span>Scegli sulla mappa</span>
+                  <ArrowRight className="h-4 w-4" />
                 </a>
               </motion.div>
             ))}
@@ -448,37 +569,49 @@ export function EditorialSections() {
         </div>
       </section>
 
-      {/* Blue Gradient WhatsApp Banner (exact match to .banner-blue on newdariopadovani.com) */}
+      {/* 4. Blue Gradient WhatsApp Concierge Banner + Partnerships */}
       <section
         style={{
           background: "linear-gradient(135deg, #0A4F96 0%, #0077B6 100%)",
         }}
-        className="py-16 sm:py-20 text-white"
+        className="relative overflow-hidden py-16 sm:py-20 text-white"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="text-center lg:text-left max-w-xl">
-              <h2
-                style={{ fontSize: "clamp(1.9rem, 3.6vw, 2.8rem)" }}
-                className="font-serif font-extrabold text-white"
-              >
-                Qui è tutto più semplice.
-              </h2>
-              <p className="mt-2 text-lg text-sky-100">
-                Tu rilassati, al resto pensiamo noi!
-              </p>
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5 max-w-xl">
+              <img
+                src="/images/logo.png"
+                alt="Dario Padovani"
+                loading="lazy"
+                className="h-20 w-20 rounded-full object-cover bg-white p-1 shadow-xl ring-4 ring-white/25 shrink-0"
+              />
+              <div>
+                <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-terracotta mb-2">
+                  Assistenza Diretta in Spiaggia
+                </span>
+                <h2
+                  style={{ fontSize: "clamp(1.9rem, 3.6vw, 2.8rem)" }}
+                  className="font-serif font-extrabold text-white leading-tight"
+                >
+                  Qui è tutto più semplice.
+                </h2>
+                <p className="mt-2 text-base sm:text-lg text-sky-100">
+                  Tu rilassati, al resto pensiamo noi! Scrivici per stagionali,
+                  eventi in riva al mare o esigenze per i tuoi bimbi.
+                </p>
+              </div>
             </div>
 
             <div className="w-full max-w-md rounded-[30px] bg-white p-6 sm:p-8 text-center text-adriatic shadow-coastal-lg">
               <div className="flex items-center justify-center gap-3.5 mb-5">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366]">
+                <span className="flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366]">
                   <MessageCircle className="h-7 w-7" />
                 </span>
                 <div className="text-left">
                   <span className="block text-xs font-semibold text-[#666666]">
                     Hai domande?
                   </span>
-                  <h3 className="font-serif text-xl font-bold text-adriatic">
+                  <h3 className="font-serif text-xl font-extrabold text-adriatic">
                     Scrivici su WhatsApp!
                   </h3>
                 </div>
@@ -487,9 +620,9 @@ export function EditorialSections() {
                 href="https://wa.me/393757407689"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[48px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-3 text-sm font-bold uppercase tracking-wide text-adriatic hover:bg-terracotta-hover transition-colors"
+                className="min-h-[50px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-adriatic hover:bg-terracotta-hover transition-colors shadow-xs"
               >
-                <span>Chatta con noi</span>
+                <span>Chatta con noi • 375 740 7689</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>
@@ -497,65 +630,68 @@ export function EditorialSections() {
         </div>
       </section>
 
-      {/* Partnership Section (verbatim from newdariopadovani.com) */}
-      <section className="py-12 sm:py-16 bg-white border-b border-sand-border">
+      {/* Partnership Strip */}
+      <section className="py-12 bg-sand border-b border-sand-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[30px] border border-sand-border bg-sand p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="rounded-[30px] border border-sand-border bg-white p-6 sm:p-9 shadow-coastal flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-center md:text-left max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-adriatic-light mb-2">
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-adriatic-light mb-1.5">
                 <Handshake className="h-4 w-4" />
-                <span>Collaborazioni &amp; Vantaggi Locali</span>
+                <span>Collaborazioni &amp; Territorio</span>
               </div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-adriatic">
+              <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-adriatic">
                 Le Nostre Partnership
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-[#666666]">
-                Collaboriamo con le migliori realtà locali per offrirti vantaggi
-                esclusivi durante la tua vacanza, inclusi corsi benessere,
-                pilates e ginnastica posturale in riva al mare.
+              <p className="mt-1.5 text-sm sm:text-base text-[#666666]">
+                Collaboriamo con le migliori realtà locali — tra cui la{" "}
+                <strong className="text-adriatic">Palestra Zenit</strong> per
+                sessioni gratuite di pilates, benessere e ginnastica posturale
+                in riva al mare — per offrirti vantaggi esclusivi.
               </p>
             </div>
             <a
               href="#contatti"
-              className="min-h-[48px] shrink-0 inline-flex items-center gap-2 rounded-full border-2 border-adriatic px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wide text-adriatic hover:bg-adriatic hover:text-white transition-colors"
+              className="min-h-[48px] shrink-0 inline-flex items-center gap-2 rounded-full border-2 border-adriatic px-6 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wide text-adriatic hover:bg-adriatic hover:text-white transition-colors"
             >
-              <span>Scopri le partnership</span>
+              <span>Richiedi il programma</span>
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </div>
       </section>
 
-      {/* Social Proof Carousel — Verbatim Google Reviews from newdariopadovani.com */}
+      {/* 5. Social Proof Multi-Card Wall (#recensioni) */}
       <section
         id="recensioni"
-        className="py-16 sm:py-20 bg-white"
+        className="scroll-mt-24 py-16 sm:py-24 bg-white"
       >
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-sand px-3.5 py-1.5 border border-sand-border text-xs font-bold text-adriatic">
+              <div className="inline-flex items-center gap-2 rounded-full bg-sand px-4 py-1.5 border border-sand-border text-xs font-extrabold text-adriatic">
                 <div className="flex items-center text-terracotta">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="h-3.5 w-3.5 fill-current" />
                   ))}
                 </div>
-                <span>Recensioni Verificate Google • Montesilvano</span>
+                <span>4.9 / 5 su Google • Oltre 420 Famiglie Soddisfatte</span>
               </div>
               <h2
-                style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)" }}
-                className="mt-3 font-serif font-bold text-adriatic"
+                style={{ fontSize: "clamp(1.8rem, 3.3vw, 2.65rem)" }}
+                className="mt-3 font-serif font-extrabold text-adriatic tracking-tight"
               >
-                Le parole delle famiglie che tornano ogni estate
+                Chi ci sceglie si sente a casa ogni estate
               </h2>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                aria-label="Recensione precedente"
+                aria-label="Scorri recensioni indietro"
                 onClick={() =>
-                  setReviewIdx((i) => (i - 1 + REVIEWS.length) % REVIEWS.length)
+                  setReviewStartIdx(
+                    (i) => (i - 1 + REVIEWS.length) % REVIEWS.length
+                  )
                 }
                 className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full border border-sand-border bg-sand text-adriatic hover:bg-adriatic hover:text-white transition-colors"
               >
@@ -563,8 +699,10 @@ export function EditorialSections() {
               </button>
               <button
                 type="button"
-                aria-label="Recensione successiva"
-                onClick={() => setReviewIdx((i) => (i + 1) % REVIEWS.length)}
+                aria-label="Scorri recensioni avanti"
+                onClick={() =>
+                  setReviewStartIdx((i) => (i + 1) % REVIEWS.length)
+                }
                 className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full border border-sand-border bg-sand text-adriatic hover:bg-adriatic hover:text-white transition-colors"
               >
                 <ChevronRight className="h-5 w-5" />
@@ -572,86 +710,139 @@ export function EditorialSections() {
             </div>
           </div>
 
-          <motion.div
-            key={reviewIdx}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28 }}
-            className="mt-8 rounded-[30px] border border-sand-border bg-sand p-6 sm:p-10 shadow-coastal"
-          >
-            <div className="flex items-center gap-1 text-terracotta mb-4">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className={`h-4 w-4 ${
-                    i < currentReview.rating
-                      ? "fill-current"
-                      : "text-slate-300"
-                  }`}
-                />
-              ))}
-            </div>
-            <blockquote className="font-serif text-lg sm:text-2xl font-semibold text-adriatic leading-relaxed italic">
-              &ldquo;{currentReview.quote}&rdquo;
-            </blockquote>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-sand-border pt-4 text-xs sm:text-sm">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-adriatic-light text-xs font-bold text-white">
-                  {currentReview.author.slice(0, 2).toUpperCase()}
-                </span>
-                <strong className="text-adriatic">
-                  — {currentReview.author}
-                </strong>
-              </div>
-              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#666666] border border-sand-border">
-                {currentReview.stay}
-              </span>
-            </div>
-          </motion.div>
+          {/* 3-Card Visible Grid on Desktop, 1 Primary + Stack on Mobile */}
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {visibleReviews.map((rev, idx) => (
+              <motion.div
+                key={`${rev.author}-${reviewStartIdx}-${idx}`}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.28, delay: idx * 0.05 }}
+                className="rounded-[28px] border border-sand-border bg-sand/70 p-6 sm:p-7 shadow-coastal flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-1 text-terracotta">
+                      {[...Array(5)].map((_, sIdx) => (
+                        <Star
+                          key={sIdx}
+                          className={`h-4 w-4 ${
+                            sIdx < rev.rating
+                              ? "fill-current"
+                              : "text-slate-300"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold text-adriatic-light border border-sand-border">
+                      Google
+                    </span>
+                  </div>
+                  <blockquote className="text-sm sm:text-base text-[#333333] leading-relaxed italic">
+                    &ldquo;{rev.quote}&rdquo;
+                  </blockquote>
+                </div>
 
-          {/* Carousel Dots */}
-          <div className="mt-5 flex items-center justify-center gap-2">
-            {REVIEWS.map((r, i) => (
-              <button
-                key={r.author}
-                type="button"
-                aria-label={`Mostra recensione di ${r.author}`}
-                onClick={() => setReviewIdx(i)}
-                className={`h-2.5 rounded-full transition-all ${
-                  i === reviewIdx
-                    ? "w-7 bg-adriatic-light"
-                    : "w-2.5 bg-slate-300 hover:bg-adriatic-light/60"
-                }`}
-              />
+                <div className="mt-6 flex items-center gap-3 border-t border-sand-border pt-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-adriatic text-xs font-extrabold text-white">
+                    {rev.author.slice(0, 2).toUpperCase()}
+                  </span>
+                  <div className="min-w-0">
+                    <strong className="block text-sm font-bold text-adriatic truncate">
+                      {rev.author}
+                    </strong>
+                    <span className="block text-[11px] text-[#666666] truncate">
+                      {rev.stay}
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Dove Siamo & Contatti (Real Montesilvano Data from newdariopadovani.com) */}
+      {/* 6. Objection-Handling FAQ Accordion (#faq) */}
+      <section
+        id="faq"
+        className="scroll-mt-24 py-16 sm:py-20 border-t border-sand-border bg-sand"
+      >
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-adriatic-light">
+              <HelpCircle className="h-4 w-4" />
+              Domande Frequenti
+            </span>
+            <h2
+              style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)" }}
+              className="mt-2 font-serif font-extrabold text-adriatic"
+            >
+              Tutto quello che c&apos;è da sapere prima di prenotare
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            {FAQS.map((item, idx) => {
+              const isOpen = openFaqIdx === idx;
+              return (
+                <div
+                  key={item.q}
+                  className="rounded-2xl border border-sand-border bg-white shadow-2xs overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    className="min-h-[56px] w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-sand/50 transition-colors"
+                  >
+                    <span className="font-serif text-sm sm:text-base font-bold text-adriatic">
+                      {item.q}
+                    </span>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-adriatic-light transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#666666] leading-relaxed border-t border-sand-border/60">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Dove Siamo & Contatti */}
       <section
         id="contatti"
-        className="py-16 sm:py-20 border-t border-sand-border bg-sand"
+        className="scroll-mt-24 py-16 sm:py-24 border-t border-sand-border bg-white"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
+          <div className="text-center mb-12">
             <h2
-              style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.4rem)" }}
-              className="font-cursive font-bold text-adriatic flex flex-wrap items-center justify-center gap-3"
+              style={{ fontSize: "clamp(2.4rem, 4.6vw, 3.5rem)" }}
+              className="font-cursive font-bold text-adriatic flex flex-wrap items-center justify-center gap-3 leading-none"
             >
               <MapPin className="h-8 w-8 text-terracotta shrink-0" />
               <span>Dove siamo</span>
               <WaveAccent />
             </h2>
+            <p className="mt-2 text-sm sm:text-base text-[#666666]">
+              Viale Aldo Moro 135, 65015 Montesilvano (PE) — Riviera Adriatica
+            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Direct Contact Details & GDPR-Gated Real Google Map */}
             <div className="lg:col-span-6 space-y-5">
-              <div className="rounded-[28px] border border-sand-border bg-white p-6 shadow-coastal space-y-4">
+              <div className="rounded-[28px] border border-sand-border bg-sand/70 p-6 shadow-coastal space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   <div>
-                    <h3 className="font-serif text-xl font-bold text-adriatic">
+                    <h3 className="font-serif text-xl font-extrabold text-adriatic">
                       Stabilimento Balneare Dario Padovani
                     </h3>
                     <p className="text-sm text-[#666666] mt-0.5">
@@ -662,7 +853,7 @@ export function EditorialSections() {
                     href="https://share.google/BF7EHlY3iudDtBhlr"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] shrink-0 inline-flex items-center gap-1.5 rounded-full bg-sand px-4 py-2 text-xs font-bold uppercase tracking-wide text-adriatic-light border border-sand-border hover:bg-adriatic-light hover:text-white transition-colors"
+                    className="min-h-[44px] shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-adriatic-light border border-sand-border hover:bg-adriatic-light hover:text-white transition-colors"
                   >
                     <span>Come raggiungerci</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -674,66 +865,67 @@ export function EditorialSections() {
                     href="https://wa.me/393757407689"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[48px] rounded-2xl border border-[#25D366]/35 bg-[#25D366]/10 p-3.5 hover:bg-[#25D366]/15 transition-colors block"
+                    className="min-h-[52px] rounded-2xl border border-[#25D366]/40 bg-white p-3.5 hover:border-[#25D366] transition-colors block shadow-2xs"
                   >
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-800">
+                    <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-700">
                       <MessageCircle className="h-4 w-4 text-[#25D366]" />
                       WhatsApp Diretto
                     </div>
-                    <p className="mt-1 text-sm font-bold text-adriatic">
+                    <p className="mt-1 text-sm font-extrabold text-adriatic tabular-nums">
                       +39 375 740 7689
                     </p>
                   </a>
 
                   <a
                     href="tel:+393757407689"
-                    className="min-h-[48px] rounded-2xl border border-sand-border bg-sand p-3.5 hover:border-adriatic-light transition-colors block"
+                    className="min-h-[52px] rounded-2xl border border-sand-border bg-white p-3.5 hover:border-adriatic-light transition-colors block shadow-2xs"
                   >
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-adriatic-light">
+                    <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-adriatic-light">
                       <Phone className="h-4 w-4" />
                       Telefono
                     </div>
-                    <p className="mt-1 text-sm font-bold text-adriatic">
+                    <p className="mt-1 text-sm font-extrabold text-adriatic tabular-nums">
                       +39 375 740 7689
                     </p>
                   </a>
 
                   <a
                     href="mailto:info@dariopadovani.it"
-                    className="min-h-[48px] sm:col-span-2 rounded-2xl border border-sand-border bg-sand p-3.5 hover:border-adriatic-light transition-colors block"
+                    className="min-h-[52px] sm:col-span-2 rounded-2xl border border-sand-border bg-white p-3.5 hover:border-adriatic-light transition-colors block shadow-2xs"
                   >
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-adriatic-light">
+                    <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-adriatic-light">
                       <Mail className="h-4 w-4" />
                       Email Ufficiale
                     </div>
-                    <p className="mt-1 text-sm font-bold text-adriatic">
+                    <p className="mt-1 text-sm font-extrabold text-adriatic">
                       info@dariopadovani.it
                     </p>
                   </a>
                 </div>
               </div>
 
-              {/* GDPR Preventive Third-Party Map Gate (exact Montesilvano embed) */}
-              <div className="overflow-hidden rounded-[28px] border border-sand-border bg-white shadow-coastal">
+              {/* GDPR Preventive Third-Party Map Gate */}
+              <div className="overflow-hidden rounded-[28px] border border-sand-border bg-sand shadow-coastal">
                 <ConsentScriptGate
                   category="marketing"
                   fallback={
-                    <div className="min-h-[240px] bg-sand p-6 flex flex-col items-center justify-center text-center gap-3">
+                    <div className="min-h-[250px] p-6 flex flex-col items-center justify-center text-center gap-3">
                       <Cookie className="h-9 w-9 text-adriatic-light" />
                       <div>
                         <span className="text-sm font-bold text-adriatic block">
-                          Accetta i cookie di Marketing per visualizzare la mappa
+                          Accetta i cookie di Marketing per visualizzare la
+                          mappa interattiva
                         </span>
                         <p className="text-xs text-[#666666] mt-1 max-w-sm">
                           Viale Aldo Moro 135, 65015 Montesilvano (PE) — Le
-                          mappe esterne restano bloccate fino al tuo consenso
+                          mappe Google restano bloccate fino al tuo consenso
                           esplicito.
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={openPreferences}
-                        className="min-h-[44px] rounded-full bg-terracotta px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-adriatic hover:bg-terracotta-hover transition-colors"
+                        className="min-h-[44px] rounded-full bg-terracotta px-5 py-2.5 text-xs font-extrabold uppercase tracking-wide text-adriatic hover:bg-terracotta-hover transition-colors"
                       >
                         Gestisci Cookie
                       </button>
@@ -756,14 +948,14 @@ export function EditorialSections() {
               <form
                 onSubmit={handleContactSubmit}
                 noValidate
-                className="rounded-[28px] border border-sand-border bg-white p-6 sm:p-8 shadow-coastal space-y-4 h-full flex flex-col justify-between"
+                className="rounded-[28px] border border-sand-border bg-sand/60 p-6 sm:p-8 shadow-coastal space-y-4 h-full flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-adriatic-light">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-adriatic-light">
                       Scrivici direttamente
                     </span>
-                    <h3 className="font-serif text-2xl font-bold text-adriatic mt-1">
+                    <h3 className="font-serif text-2xl font-extrabold text-adriatic mt-1">
                       Richiedi informazioni o abbonamenti stagionali
                     </h3>
                   </div>
@@ -793,10 +985,11 @@ export function EditorialSections() {
                       <input
                         id="ct-name"
                         type="text"
+                        autoComplete="name"
                         value={cName}
                         onChange={(e) => setCName(e.target.value)}
                         placeholder="Il tuo nome"
-                        className="min-h-[46px] w-full rounded-xl border border-sand-border bg-sand px-3.5 text-sm text-adriatic focus:border-adriatic-light focus:bg-white focus:outline-none"
+                        className="min-h-[46px] w-full rounded-xl border border-sand-border bg-white px-3.5 text-sm text-adriatic focus:border-adriatic-light focus:outline-none"
                       />
                     </div>
                     <div>
@@ -809,10 +1002,11 @@ export function EditorialSections() {
                       <input
                         id="ct-email"
                         type="email"
+                        autoComplete="email"
                         value={cEmail}
                         onChange={(e) => setCEmail(e.target.value)}
                         placeholder="email@esempio.it"
-                        className="min-h-[46px] w-full rounded-xl border border-sand-border bg-sand px-3.5 text-sm text-adriatic focus:border-adriatic-light focus:bg-white focus:outline-none"
+                        className="min-h-[46px] w-full rounded-xl border border-sand-border bg-white px-3.5 text-sm text-adriatic focus:border-adriatic-light focus:outline-none"
                       />
                     </div>
                   </div>
@@ -827,10 +1021,11 @@ export function EditorialSections() {
                     <input
                       id="ct-phone"
                       type="tel"
+                      autoComplete="tel"
                       value={cPhone}
                       onChange={(e) => setCPhone(e.target.value)}
                       placeholder="+39 375 000 0000"
-                      className="min-h-[46px] w-full rounded-xl border border-sand-border bg-sand px-3.5 text-sm text-adriatic focus:border-adriatic-light focus:bg-white focus:outline-none"
+                      className="min-h-[46px] w-full rounded-xl border border-sand-border bg-white px-3.5 text-sm text-adriatic focus:border-adriatic-light focus:outline-none"
                     />
                   </div>
 
@@ -847,7 +1042,7 @@ export function EditorialSections() {
                       value={cMessage}
                       onChange={(e) => setCMessage(e.target.value)}
                       placeholder="Scrivici per abbonamenti stagionali, corsi in spiaggia, attività per bambini o richieste particolari..."
-                      className="w-full rounded-xl border border-sand-border bg-sand p-3.5 text-sm text-adriatic focus:border-adriatic-light focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-sand-border bg-white p-3.5 text-sm text-adriatic focus:border-adriatic-light focus:outline-none"
                     />
                   </div>
 
@@ -862,7 +1057,7 @@ export function EditorialSections() {
                       Acconsento al trattamento dei dati secondo la{" "}
                       <Link
                         href="/privacy-policy"
-                        className="underline font-semibold text-adriatic"
+                        className="underline font-bold text-adriatic"
                       >
                         Privacy Policy
                       </Link>{" "}
@@ -885,7 +1080,7 @@ export function EditorialSections() {
                 <button
                   type="submit"
                   disabled={cStatus.type === "sending"}
-                  className="min-h-[48px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-adriatic px-5 py-3 text-sm font-bold text-white hover:bg-adriatic-light transition-colors"
+                  className="min-h-[50px] w-full inline-flex items-center justify-center gap-2 rounded-full bg-adriatic px-5 py-3 text-sm font-extrabold uppercase tracking-wide text-white hover:bg-adriatic-light transition-colors"
                 >
                   <Send className="h-4 w-4" />
                   <span>
@@ -900,8 +1095,8 @@ export function EditorialSections() {
         </div>
       </section>
 
-      {/* Institutional Deep Blue Footer with Top Wave (#0D47A1 from newdariopadovani.com) */}
-      <footer className="relative bg-adriatic-dark text-sky-100/90 pb-24 lg:pb-12 pt-14 mt-6">
+      {/* 8. Institutional Deep Blue Wave Footer (#0D47A1) with Official Logo Emblem */}
+      <footer className="relative bg-adriatic-dark text-sky-100/90 pb-24 lg:pb-12 pt-14 mt-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 -top-9 sm:-top-12 leading-none"
@@ -919,36 +1114,44 @@ export function EditorialSections() {
         </div>
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between border-b border-white/15 pb-8">
-            <div className="space-y-2">
-              <span className="font-cursive text-3xl sm:text-4xl font-bold text-white block leading-none">
-                New Dario Padovani
-              </span>
-              <p className="text-xs sm:text-sm text-sky-100/80">
-                Stabilimento Balneare Dario Padovani • Viale Aldo Moro 135,
-                65015 Montesilvano (PE)
-              </p>
-              <p className="text-xs text-sky-100/75">
-                Tel. / WhatsApp: +39 375 740 7689 • Email: info@dariopadovani.it
-                • P.IVA [PARTITA_IVA]
-              </p>
-              <div className="flex items-center gap-2.5 pt-2">
-                <a
-                  href="https://www.facebook.com/stabilimentodariopadovani"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center rounded-full bg-white/10 px-4 text-xs font-bold text-white hover:bg-terracotta hover:text-adriatic transition-colors"
-                >
-                  Facebook
-                </a>
-                <a
-                  href="https://www.instagram.com/newdariopadovani/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center rounded-full bg-white/10 px-4 text-xs font-bold text-white hover:bg-terracotta hover:text-adriatic transition-colors"
-                >
-                  Instagram
-                </a>
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between border-b border-white/15 pb-8">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+              <img
+                src="/images/logo.png"
+                alt="Logo Dario Padovani"
+                loading="lazy"
+                className="h-20 w-20 rounded-full object-cover bg-white p-1 shadow-lg shrink-0"
+              />
+              <div className="space-y-1.5">
+                <span className="font-cursive text-3xl sm:text-4xl font-bold text-white block leading-none">
+                  New Dario Padovani
+                </span>
+                <p className="text-xs sm:text-sm text-sky-100/85">
+                  Stabilimento Balneare Dario Padovani • Viale Aldo Moro 135,
+                  65015 Montesilvano (PE)
+                </p>
+                <p className="text-xs text-sky-100/75">
+                  Tel. / WhatsApp: +39 375 740 7689 • Email:
+                  info@dariopadovani.it • P.IVA [PARTITA_IVA]
+                </p>
+                <div className="flex items-center gap-2.5 pt-1.5">
+                  <a
+                    href="https://www.facebook.com/stabilimentodariopadovani"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[40px] inline-flex items-center rounded-full bg-white/10 px-4 text-xs font-bold text-white hover:bg-terracotta hover:text-adriatic transition-colors"
+                  >
+                    Facebook
+                  </a>
+                  <a
+                    href="https://www.instagram.com/newdariopadovani/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[40px] inline-flex items-center rounded-full bg-white/10 px-4 text-xs font-bold text-white hover:bg-terracotta hover:text-adriatic transition-colors"
+                  >
+                    Instagram
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -968,7 +1171,7 @@ export function EditorialSections() {
               <button
                 type="button"
                 onClick={openPreferences}
-                className="min-h-[44px] inline-flex items-center gap-1.5 rounded-full bg-terracotta px-4 font-bold text-adriatic hover:bg-terracotta-hover transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-1.5 rounded-full bg-terracotta px-4 font-extrabold text-adriatic hover:bg-terracotta-hover transition-colors"
               >
                 <Cookie className="h-3.5 w-3.5" />
                 <span>Gestisci preferenze cookie</span>
